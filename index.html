@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jason Frankle | Yacht Sales, Bellingham Yachts</title>
+  <meta name="description" content="Jason Frankle, yacht sales professional at Bellingham Yachts. New and pre-owned Sabre, Back Cove, Marex, Cutwater and Ranger Tugs in Bellingham and Everett, Washington.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B1D33;
+      --navy-mid: #132B4A;
+      --deep-blue: #1A3A5C;
+      --slate: #4A6278;
+      --silver: #8FA3B5;
+      --pearl: #C8D5DE;
+      --sand: #E8DED0;
+      --warm-white: #F5F1EC;
+      --gold: #B8956A;
+      --gold-light: #D4B98A;
+      --white: #FFFFFF;
+    }
+    *, *:before, *:after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--navy);
+      color: var(--pearl);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+
+    /* ---------- hero ---------- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      overflow: hidden;
+    }
+    .hero:before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 120% 60% at 50% 100%, rgba(26,58,92,0.6) 0%, transparent 70%),
+        radial-gradient(ellipse 80% 50% at 20% 80%, rgba(11,29,51,0.8) 0%, transparent 60%),
+        radial-gradient(ellipse 90% 40% at 80% 90%, rgba(19,43,74,0.5) 0%, transparent 50%),
+        linear-gradient(180deg, #06101E 0%, #0B1D33 30%, #132B4A 70%, #1A3A5C 100%);
+      z-index: 0;
+    }
+    .wave-container { position: absolute; bottom: 0; left: 0; width: 100%; height: 200px; z-index: 1; overflow: hidden; }
+    .wave { position: absolute; bottom: -10px; left: -5%; width: 110%; height: 100%; opacity: 0.06; }
+    .wave svg { width: 100%; height: 100%; }
+    .wave:nth-child(1) { animation: wave-drift 8s ease-in-out infinite; }
+    .wave:nth-child(2) { animation: wave-drift 11s ease-in-out infinite reverse; opacity: 0.04; bottom: -20px; }
+    .wave:nth-child(3) { animation: wave-drift 14s ease-in-out infinite; opacity: 0.03; bottom: -30px; }
+    @keyframes wave-drift { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(30px); } }
+    .particles { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+    .particle { position: absolute; width: 2px; height: 2px; background: var(--pearl); border-radius: 50%; opacity: 0; animation: twinkle 4s ease-in-out infinite; }
+    @keyframes twinkle { 0%, 100% { opacity: 0; } 50% { opacity: 0.6; } }
+    .hero-content { position: relative; z-index: 2; max-width: 760px; }
+    .compass { width: 48px; height: 48px; margin: 0 auto 2.5rem; opacity: 0.5; animation: fade-in 1.5s ease-out 0.3s both, slow-spin 60s linear infinite; }
+    @keyframes slow-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      color: var(--white);
+      letter-spacing: 0.08em;
+      line-height: 1.15;
+      margin-bottom: 0.3em;
+      animation: fade-in 1.2s ease-out 0.5s both;
+    }
+    .hero h1 span {
+      display: block;
+      font-size: 0.38em;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 300;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 0.8em;
+    }
+    .hero h1 span a { text-decoration: none; border-bottom: 1px solid rgba(184,149,106,0.35); }
+    .hero h1 span a:hover { color: var(--gold-light); }
+    .divider { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 2rem auto; animation: fade-in 1.2s ease-out 0.8s both; }
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--silver);
+      line-height: 1.6;
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+      animation: fade-in 1.2s ease-out 1s both;
+    }
+    .brands { display: flex; justify-content: center; gap: 1.4rem; flex-wrap: wrap; margin-bottom: 3rem; animation: fade-in 1.2s ease-out 1.2s both; }
+    .brand-pill {
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--silver);
+      padding: 0.5em 1.2em;
+      border: 1px solid rgba(143, 163, 181, 0.15);
+      border-radius: 2px;
+      transition: all 0.4s ease;
+      background: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .brand-pill:hover { border-color: var(--gold); color: var(--gold-light); }
+    .cta-section { animation: fade-in 1.2s ease-out 1.5s both; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      padding: 0.6em 1.8em;
+      border: 1px solid rgba(184, 149, 106, 0.3);
+      border-radius: 2px;
+      transition: all 0.4s ease;
+      background: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: rgba(184, 149, 106, 0.08); border-color: var(--gold); }
+    .btn.solid { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+    .btn.solid:hover { background: var(--gold-light); }
+    .hero-contact { margin-top: 2rem; font-size: 0.85rem; letter-spacing: 0.08em; color: var(--silver); animation: fade-in 1.2s ease-out 1.7s both; }
+    .hero-contact a { text-decoration: none; border-bottom: 1px solid rgba(143,163,181,0.25); margin: 0 0.6em; }
+    .hero-contact a:hover { color: var(--gold-light); }
+    .scroll-cue { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); z-index: 2; font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--slate); text-decoration: none; animation: fade-in 1.2s ease-out 2s both; }
+    @keyframes fade-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ---------- sections ---------- */
+    section.block { padding: 6rem 1.5rem; max-width: 1200px; margin: 0 auto; }
+    .eyebrow { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); text-align: center; margin-bottom: 0.8rem; }
+    h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(2rem, 4vw, 3rem); color: var(--white); text-align: center; letter-spacing: 0.04em; }
+    .lede { text-align: center; color: var(--silver); max-width: 620px; margin: 1rem auto 2.5rem; line-height: 1.7; font-weight: 300; }
+    .lede a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(184,149,106,0.35); }
+
+    /* ---------- inventory ---------- */
+    .filters { display: flex; justify-content: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .filters button { font: inherit; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--silver); background: none; border: 1px solid rgba(143,163,181,0.18); padding: 0.55em 1.2em; border-radius: 2px; cursor: pointer; transition: all 0.3s; }
+    .filters button:hover { color: var(--gold-light); border-color: var(--gold); }
+    .filters button.on { color: var(--navy); background: var(--gold); border-color: var(--gold); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1.5rem; }
+    .card { background: rgba(19,43,74,0.55); border: 1px solid rgba(143,163,181,0.1); border-radius: 3px; overflow: hidden; display: flex; flex-direction: column; transition: border-color 0.3s, transform 0.3s; }
+    .card:hover { border-color: rgba(184,149,106,0.5); transform: translateY(-2px); }
+    .card .img { position: relative; aspect-ratio: 4 / 3; background: var(--navy-mid); display: block; }
+    .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .badge { position: absolute; top: 0.8rem; left: 0.8rem; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; padding: 0.35em 0.8em; border-radius: 2px; background: rgba(11,29,51,0.85); color: var(--gold-light); border: 1px solid rgba(184,149,106,0.4); }
+    .card .body { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
+    .card h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 1.35rem; color: var(--white); line-height: 1.25; }
+    .card h3 a { text-decoration: none; }
+    .meta { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--slate); }
+    .price { font-size: 1.05rem; color: var(--gold-light); margin-top: 0.2rem; }
+    .price s { color: var(--slate); font-size: 0.85em; margin-right: 0.4em; }
+    .card .actions { display: flex; gap: 1rem; margin-top: auto; padding-top: 0.9rem; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    .card .actions a, .card .actions button { color: var(--silver); text-decoration: none; background: none; border: 0; font: inherit; cursor: pointer; border-bottom: 1px solid rgba(143,163,181,0.25); padding-bottom: 2px; }
+    .card .actions a:hover, .card .actions button:hover { color: var(--gold-light); border-color: var(--gold); }
+    .inv-note { text-align: center; margin-top: 2rem; font-size: 0.8rem; color: var(--slate); }
+    .inv-note a { color: var(--silver); }
+    .empty { text-align: center; color: var(--silver); grid-column: 1 / -1; padding: 2rem; }
+
+    /* ---------- inquiry ---------- */
+    .inquiry { background: linear-gradient(180deg, transparent, rgba(19,43,74,0.5)); }
+    form { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    form .full { grid-column: 1 / -1; }
+    label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--silver); display: block; margin-bottom: 0.4rem; }
+    input, select, textarea { width: 100%; font: inherit; font-size: 1rem; color: var(--white); background: rgba(11,29,51,0.7); border: 1px solid rgba(143,163,181,0.22); border-radius: 2px; padding: 0.8rem 0.9rem; transition: border-color 0.3s; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
+    select option { background: var(--navy); }
+    textarea { min-height: 130px; resize: vertical; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .form-foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem; }
+    .form-foot small { color: var(--slate); font-size: 0.75rem; max-width: 360px; line-height: 1.5; }
+    .form-foot small a { color: var(--silver); }
+    #formMsg { grid-column: 1 / -1; min-height: 1.4em; font-size: 0.95rem; }
+    #formMsg.ok { color: var(--gold-light); }
+    #formMsg.err { color: #e59a8a; }
+
+    /* ---------- footer ---------- */
+    footer { border-top: 1px solid rgba(143,163,181,0.1); padding: 3rem 1.5rem; text-align: center; font-size: 0.85rem; color: var(--silver); line-height: 1.9; }
+    footer .name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--white); letter-spacing: 0.06em; }
+    footer a { text-decoration: none; border-bottom: 1px solid rgba(143,163,181,0.25); }
+    footer a:hover { color: var(--gold-light); }
+    footer .social { display: flex; justify-content: center; gap: 1.1rem; margin: 1.2rem 0 0.4rem; }
+    footer .social:empty { display: none; }
+    footer .social a { border: 0; width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgba(143,163,181,0.2); color: var(--silver); transition: all 0.3s; }
+    footer .social a:hover { color: var(--gold-light); border-color: var(--gold); }
+    footer .social svg { width: 17px; height: 17px; fill: currentColor; }
+    footer .legal { margin-top: 1.2rem; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--slate); }
+    footer .legal a { margin: 0 0.6em; }
+
+    @media (max-width: 600px) {
+      .brands { gap: 0.6rem; }
+      .brand-pill { font-size: 0.6rem; padding: 0.4em 0.9em; }
+      form { grid-template-columns: 1fr; }
+      section.block { padding: 4.5rem 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="particles" id="particles"></div>
+    <div class="wave-container">
+      <div class="wave"><svg viewBox="0 0 1440 200" preserveAspectRatio="none"><path d="M0,80 C360,140 720,20 1080,80 C1260,110 1380,60 1440,80 L1440,200 L0,200 Z" fill="currentColor" color="#C8D5DE"/></svg></div>
+      <div class="wave"><svg viewBox="0 0 1440 200" preserveAspectRatio="none"><path d="M0,100 C300,40 600,160 900,80 C1100,30 1300,120 1440,90 L1440,200 L0,200 Z" fill="currentColor" color="#C8D5DE"/></svg></div>
+      <div class="wave"><svg viewBox="0 0 1440 200" preserveAspectRatio="none"><path d="M0,60 C240,130 480,40 720,100 C960,160 1200,50 1440,110 L1440,200 L0,200 Z" fill="currentColor" color="#C8D5DE"/></svg></div>
+    </div>
+    <div class="hero-content">
+      <div class="compass">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="48" stroke="#B8956A" stroke-width="0.5" />
+          <circle cx="50" cy="50" r="38" stroke="#B8956A" stroke-width="0.3" opacity="0.3" />
+          <line x1="50" y1="2" x2="50" y2="98" stroke="#B8956A" stroke-width="0.3" opacity="0.3" />
+          <line x1="2" y1="50" x2="98" y2="50" stroke="#B8956A" stroke-width="0.3" opacity="0.3" />
+          <polygon points="50,8 46,42 50,38 54,42" fill="#B8956A" opacity="0.7" />
+          <polygon points="50,92 46,58 50,62 54,58" fill="#8FA3B5" opacity="0.4" />
+          <polygon points="8,50 42,46 38,50 42,54" fill="#8FA3B5" opacity="0.4" />
+          <polygon points="92,50 58,46 62,50 58,54" fill="#8FA3B5" opacity="0.4" />
+          <circle cx="50" cy="50" r="3" fill="#B8956A" opacity="0.5" />
+        </svg>
+      </div>
+      <h1>
+        Jason Frankle
+        <span>Yacht Sales Professional &middot; <a href="https://www.bellinghamyachts.com" target="_blank" rel="noopener">Bellingham Yachts</a></span>
+      </h1>
+      <div class="divider"></div>
+      <p class="hero-tagline">
+        A decade of guiding clients to the right boat, from the Pacific Northwest and beyond.
+        New and pre-owned yachts from Bellingham Yachts in Bellingham and Everett, Washington.
+      </p>
+      <div class="brands">
+        <button class="brand-pill" data-brand="Sabre">Sabre Yachts</button>
+        <button class="brand-pill" data-brand="Back Cove">Back Cove</button>
+        <button class="brand-pill" data-brand="Marex">Marex</button>
+        <button class="brand-pill" data-brand="Cutwater">Cutwater</button>
+        <button class="brand-pill" data-brand="Ranger Tugs">Ranger Tugs</button>
+      </div>
+      <div class="cta-section">
+        <a href="#inventory" class="btn">View Inventory</a>
+        <a href="#inquire" class="btn solid">Send an Inquiry</a>
+      </div>
+      <p class="hero-contact">
+        <a href="tel:+12083095260">208-309-5260</a>
+        <a href="mailto:jason@bellinghamyachts.com">jason@bellinghamyachts.com</a>
+      </p>
+    </div>
+    <a href="#inventory" class="scroll-cue">Current Inventory &darr;</a>
+  </section>
+
+  <section class="block" id="inventory">
+    <p class="eyebrow">Bellingham Yachts</p>
+    <h2>Current Inventory</h2>
+    <p class="lede">Every boat currently listed at <a href="https://www.bellinghamyachts.com/current-inventory" target="_blank" rel="noopener">Bellingham Yachts</a>. Tap a boat for full specs and photos on the Bellingham Yachts site, or send me a note and I'll get you the details.</p>
+    <div class="filters" id="filters">
+      <button data-f="all" class="on">All</button>
+      <button data-f="New">New</button>
+      <button data-f="Pre-Owned">Pre-Owned</button>
+      <button data-f="Sabre">Sabre</button>
+      <button data-f="Back Cove">Back Cove</button>
+      <button data-f="Marex">Marex</button>
+      <button data-f="Cutwater">Cutwater</button>
+      <button data-f="Ranger Tugs">Ranger Tugs</button>
+      <button data-f="Other">Other Brands</button>
+    </div>
+    <div class="grid" id="grid"><p class="empty">Loading inventory&hellip;</p></div>
+    <p class="inv-note" id="invNote"></p>
+  </section>
+
+  <section class="block inquiry" id="inquire">
+    <p class="eyebrow">Get in Touch</p>
+    <h2>Send an Inquiry</h2>
+    <p class="lede">Tell me what you're looking for, whether it's a boat on this page, a new build, or selling the boat you have now. I'll get back to you personally.</p>
+    <form id="form" novalidate>
+      <div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required maxlength="120"></div>
+      <div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+      <div class="full"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="200"></div>
+      <div class="full"><label for="f-boat">Interested in</label>
+        <select id="f-boat" name="boat">
+          <option value="">General inquiry</option>
+          <option value="A new build">A new build</option>
+          <option value="Selling my boat">Selling my boat</option>
+          <optgroup label="Current inventory" id="boatOptions"></optgroup>
+        </select>
+      </div>
+      <div class="full"><label for="f-msg">Message</label><textarea id="f-msg" name="message" maxlength="4000" placeholder="Timing, budget, how you plan to use the boat, any questions."></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="f-company">Company</label><input id="f-company" name="company" tabindex="-1" autocomplete="off"></div>
+      <div class="form-foot">
+        <small>Your information is used only to respond to your inquiry. See the <a href="/privacy-policy">Privacy Policy</a>.</small>
+        <button type="submit" class="btn solid" id="send">Send Inquiry</button>
+      </div>
+      <p id="formMsg" role="status"></p>
+    </form>
+  </section>
+
+  <footer>
+    <div class="name">Jason Frankle</div>
+    <div>Yacht Sales Professional, <a href="https://www.bellinghamyachts.com" target="_blank" rel="noopener">Bellingham Yachts</a></div>
+    <div>1801 Roeder Avenue #174, Bellingham, WA 98225</div>
+    <div><a href="tel:+12083095260">208-309-5260</a> &middot; <a href="mailto:jason@bellinghamyachts.com">jason@bellinghamyachts.com</a></div>
+    <div class="social" id="social"></div>
+    <div class="legal"><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms &amp; Conditions</a></div>
+  </footer>
+
+  <script>
+    // starfield
+    const pc = document.getElementById('particles');
+    for (let i = 0; i < 35; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.top = Math.random() * 70 + '%';
+      p.style.animationDelay = Math.random() * 6 + 's';
+      p.style.animationDuration = (3 + Math.random() * 4) + 's';
+      p.style.width = p.style.height = (1 + Math.random() * 1.5) + 'px';
+      pc.appendChild(p);
+    }
+
+    // inventory
+    const BRANDS = ['Sabre', 'Back Cove', 'Marex', 'Cutwater', 'Ranger Tugs'];
+    const grid = document.getElementById('grid');
+    let boats = [], filter = 'all';
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const money = n => '$' + Math.round(n).toLocaleString('en-US');
+    function matches(b) {
+      if (filter === 'all') return true;
+      if (filter === 'New' || filter === 'Pre-Owned') return b.condition === filter;
+      if (filter === 'Other') return !BRANDS.includes(b.brand);
+      return b.brand === filter;
+    }
+    function render() {
+      const list = boats.filter(matches);
+      if (!list.length) { grid.innerHTML = '<p class="empty">Nothing in this category right now. <a href="#inquire">Ask me</a> what\'s coming.</p>'; return; }
+      grid.innerHTML = list.map(b => {
+        let price = 'Call for price';
+        if (b.price) price = b.sale_price ? '<s>' + money(b.price) + '</s>' + money(b.sale_price) : money(b.price);
+        const badge = b.status || (b.condition === 'New' ? 'New' : '');
+        const where = [b.condition, b.location].filter(Boolean).join(' · ');
+        return '<article class="card">' +
+          '<a class="img" href="' + esc(b.url) + '" target="_blank" rel="noopener">' +
+            (b.image ? '<img loading="lazy" src="' + esc(b.image) + '" alt="' + esc(b.title) + '">' : '') +
+            (badge ? '<span class="badge">' + esc(badge) + '</span>' : '') + '</a>' +
+          '<div class="body"><h3><a href="' + esc(b.url) + '" target="_blank" rel="noopener">' + esc(b.title) + '</a></h3>' +
+          '<div class="meta">' + esc(where) + '</div><div class="price">' + price + '</div>' +
+          '<div class="actions"><a href="' + esc(b.url) + '" target="_blank" rel="noopener">Full Listing</a>' +
+          '<button type="button" data-ask="' + esc(b.title) + '">Ask Jason</button></div></div></article>';
+      }).join('');
+    }
+    function setFilter(f) {
+      filter = f;
+      document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x.dataset.f === f));
+      render();
+    }
+    document.getElementById('filters').addEventListener('click', e => { if (e.target.dataset.f) setFilter(e.target.dataset.f); });
+    document.querySelectorAll('.brand-pill').forEach(p => p.addEventListener('click', () => {
+      setFilter(p.dataset.brand);
+      document.getElementById('inventory').scrollIntoView();
+    }));
+    grid.addEventListener('click', e => {
+      const t = e.target.dataset.ask; if (!t) return;
+      document.getElementById('f-boat').value = t;
+      document.getElementById('inquire').scrollIntoView();
+      setTimeout(() => document.getElementById('f-name').focus({ preventScroll: true }), 600);
+    });
+    const SB = 'https://uaqkbkzxefmiqxolkhwn.supabase.co', SB_KEY = 'sb_publishable_aXUUSwUk429T6_Vok2aIiQ_yRU64Q_U';
+    fetch(SB + '/rest/v1/listings?select=title,url,image,price,sale_price,brand,condition,location,status,synced_at&order=sort_order', { headers: { apikey: SB_KEY }, cache: 'no-cache' }).then(r => { if (!r.ok) throw r; return r.json(); }).then(rows => {
+      const d = { boats: rows, updated: rows.reduce((m, b) => b.synced_at > m ? b.synced_at : m, '') };
+      boats = d.boats || [];
+      document.getElementById('boatOptions').innerHTML = boats.map(b => '<option>' + esc(b.title) + '</option>').join('');
+      if (d.updated) document.getElementById('invNote').innerHTML = 'Inventory from <a href="https://www.bellinghamyachts.com/current-inventory" target="_blank" rel="noopener">bellinghamyachts.com</a>, updated ' + new Date(d.updated).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '. Prices and availability subject to change.';
+      render();
+    }).catch(() => {
+      grid.innerHTML = '<p class="empty">See current inventory at <a href="https://www.bellinghamyachts.com/current-inventory" target="_blank" rel="noopener">bellinghamyachts.com</a>.</p>';
+    });
+
+    // social links: add a URL to show its icon
+    const SOCIAL = {
+      linkedin: '',
+      instagram: '',
+      facebook: '',
+      youtube: ''
+    };
+    const ICONS = {
+      linkedin: ['LinkedIn', '<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/>'],
+      instagram: ['Instagram', '<path d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/>'],
+      facebook: ['Facebook', '<path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/>'],
+      youtube: ['YouTube', '<path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12z"/>']
+    };
+    document.getElementById('social').innerHTML = Object.keys(ICONS).filter(k => SOCIAL[k]).map(k =>
+      '<a href="' + esc(SOCIAL[k]) + '" target="_blank" rel="noopener" aria-label="' + ICONS[k][0] + '" title="' + ICONS[k][0] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[k][1] + '</svg></a>').join('');
+
+    // inquiry form
+    const loadedAt = Date.now();
+    const form = document.getElementById('form'), msg = document.getElementById('formMsg'), send = document.getElementById('send');
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      msg.className = '';
+      if (!data.name.trim()) { msg.className = 'err'; msg.textContent = 'Please add your name.'; return; }
+      if (!data.email.trim() && !data.phone.trim()) { msg.className = 'err'; msg.textContent = 'Please add an email or phone number so I can reach you.'; return; }
+      data.elapsed_ms = Date.now() - loadedAt;
+      data.page = location.href;
+      send.disabled = true; msg.textContent = 'Sending...';
+      try {
+        const r = await fetch(SB + '/functions/v1/inquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok) { form.reset(); msg.className = 'ok'; msg.textContent = 'Thank you. Your inquiry is in, and I\'ll be in touch shortly.'; }
+        else { msg.className = 'err'; msg.textContent = j.error || 'Something went wrong. Please call or email me directly.'; }
+      } catch (err) { msg.className = 'err'; msg.textContent = 'Something went wrong. Please call or email me directly.'; }
+      send.disabled = false;
+    });
+  </script>
+</body>
+</html>
