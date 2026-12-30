@@ -273,7 +273,7 @@
       </div>
       <p class="hero-contact">
         <a href="tel:+12083095260">208-309-5260</a>
-        <a href="mailto:jason@bellinghamyachts.com">jason@bellinghamyachts.com</a>
+        <a href="mailto:jason@bellinghamyachts.com">jason@BellinghamYachts.com</a>
       </p>
     </div>
     <a href="#inventory" class="scroll-cue">Current Inventory &darr;</a>
@@ -350,7 +350,7 @@
     <div class="name">Jason Frankle</div>
     <div>Yacht Sales Professional, <a href="https://www.bellinghamyachts.com" target="_blank" rel="noopener">Bellingham Yachts</a></div>
     <div>1801 Roeder Avenue #174, Bellingham, WA 98225</div>
-    <div><a href="tel:+12083095260">208-309-5260</a> &middot; <a href="mailto:jason@bellinghamyachts.com">jason@bellinghamyachts.com</a></div>
+    <div><a href="tel:+12083095260">208-309-5260</a> &middot; <a href="mailto:jason@bellinghamyachts.com">jason@BellinghamYachts.com</a></div>
     <div class="legal"><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms &amp; Conditions</a></div>
   </footer>
 
@@ -419,10 +419,10 @@
       const d = { boats: rows, updated: rows.reduce((m, b) => b.synced_at > m ? b.synced_at : m, '') };
       boats = d.boats || [];
       document.getElementById('boatOptions').innerHTML = boats.map(b => '<option>' + esc(b.title) + '</option>').join('');
-      if (d.updated) document.getElementById('invNote').innerHTML = 'Inventory from <a href="https://www.bellinghamyachts.com/current-inventory" target="_blank" rel="noopener">bellinghamyachts.com</a>, updated ' + new Date(d.updated).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '. Prices and availability subject to change.';
+      if (d.updated) document.getElementById('invNote').innerHTML = 'Inventory from <a href="https://www.bellinghamyachts.com/current-inventory" target="_blank" rel="noopener">BellinghamYachts.com</a>, updated ' + new Date(d.updated).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '. Prices and availability subject to change.';
       render();
     }).catch(() => {
-      grid.innerHTML = '<p class="empty">See current inventory at <a href="https://www.bellinghamyachts.com/current-inventory" target="_blank" rel="noopener">bellinghamyachts.com</a>.</p>';
+      grid.innerHTML = '<p class="empty">See current inventory at <a href="https://www.bellinghamyachts.com/current-inventory" target="_blank" rel="noopener">BellinghamYachts.com</a>.</p>';
     });
 
     // social links: add a URL to show its icon
