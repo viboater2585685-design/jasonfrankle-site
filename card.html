@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jason Frankle, Bellingham Yachts</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#192957">
+  <!-- Opened by Jason's NFC business card and its QR code. The address /card is locked into printed cards: never rename or remove this page. -->
+  <style>
+    @font-face { font-family: "Libre Baskerville"; font-weight: 700; font-display: swap; src: url(/assets/card/libre-baskerville-latin-700-normal.woff2); }
+    @font-face { font-family: Montserrat; font-weight: 400; font-display: swap; src: url(/assets/card/montserrat-latin-400-normal.woff2); }
+    @font-face { font-family: Montserrat; font-weight: 600; font-display: swap; src: url(/assets/card/montserrat-latin-600-normal.woff2); }
+    @font-face { font-family: "Cormorant Garamond"; font-weight: 500; font-display: swap; src: url(/assets/card/cormorant-garamond-latin-500-normal.woff2); }
+    :root { --navy: #192957; --gold: #D0AF2B; --ink: #1d2540; --muted: #55607d; --line: #8089a3; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #fff; color: var(--ink); font: 400 16px/1.5 Montserrat, Arial, sans-serif; -webkit-text-size-adjust: 100%; }
+    header { background: var(--navy); color: #fff; border-bottom: 4px solid var(--gold); padding: 24px 20px 22px; }
+    header > div, main, footer { max-width: 440px; margin: 0 auto; }
+    .logo { display: block; width: 210px; height: auto; margin: 0 auto 20px; }
+    .who { display: flex; align-items: center; justify-content: center; gap: 16px; }
+    .who img { width: 84px; height: 84px; border-radius: 50%; border: 2px solid var(--gold); }
+    h1 { font: 500 34px/1.05 "Cormorant Garamond", Georgia, serif; }
+    .who p { font-size: 14px; line-height: 1.4; margin-top: 5px; }
+    main { padding: 20px; }
+    .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; padding: 12px 16px; border: 2px solid var(--navy); border-radius: 6px; background: var(--navy); color: #fff; font: 600 17px/1.2 Montserrat, Arial, sans-serif; text-decoration: none; cursor: pointer; }
+    .btn:active { background: #0f1b3d; }
+    .btn.line { background: #fff; color: var(--navy); }
+    .btn[disabled] { opacity: .6; }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    h2 { font: 700 20px/1.3 "Libre Baskerville", Georgia, serif; color: var(--navy); margin: 26px 0 4px; }
+    .sub { font-size: 15px; color: var(--muted); margin-bottom: 14px; }
+    label { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 4px; }
+    label span { font-weight: 400; color: var(--muted); }
+    input { width: 100%; height: 50px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); font: 400 16px Montserrat, Arial, sans-serif; }
+    form .btn { margin-top: 18px; }
+    .hp { position: absolute; left: -9999px; }
+    #msg { font-size: 15px; margin-top: 12px; }
+    #msg.err { color: #a11616; }
+    #msg a { color: inherit; font-weight: 600; }
+    .fine { font-size: 13px; color: var(--muted); margin-top: 12px; }
+    .fine a { color: var(--muted); }
+    .done { display: none; margin-top: 26px; padding: 18px; border-left: 4px solid var(--gold); background: #f3f5fa; }
+    .done h2 { margin: 0 0 4px; }
+    footer { padding: 4px 20px 32px; font-size: 15px; line-height: 1.5; }
+    footer a { display: flex; align-items: center; min-height: 48px; color: var(--navy); font-weight: 600; text-decoration: none; border-top: 1px solid #dde1ea; }
+  </style>
+</head>
+<body>
+  <header><div>
+    <img class="logo" src="/assets/card/bys-logo.png" width="601" height="275" alt="Bellingham Yachts Sales &amp; Service">
+    <div class="who">
+      <img src="/assets/card/headshot.jpg" width="84" height="84" alt="">
+      <div><h1>Jason Frankle</h1><p>Yacht Sales Professional<br>Bellingham Yachts</p></div>
+    </div>
+  </div></header>
+  <main>
+    <a class="btn" href="/jason-frankle.vcf">Save Jason's contact</a>
+    <div id="ask">
+      <h2>Send Jason yours</h2>
+      <p class="sub">So Jason can follow up with you about boats.</p>
+      <form id="form" novalidate>
+        <label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" maxlength="120">
+        <label for="f-phone">Mobile number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+        <label for="f-boat">Boat you're interested in <span>(optional)</span></label><input id="f-boat" name="boat" autocomplete="off" maxlength="200">
+        <div class="hp" aria-hidden="true"><label for="f-company">Company</label><input id="f-company" name="company" tabindex="-1" autocomplete="off"></div>
+        <button class="btn line" id="send">Send to Jason</button>
+        <p id="msg" role="alert"></p>
+        <p class="fine">Used only to follow up with you. <a href="/privacy-policy">Privacy Policy</a></p>
+      </form>
+    </div>
+    <div class="done" id="done" role="status" tabindex="-1"><h2>Thank you</h2><p>Jason has your details and will be in touch.</p></div>
+  </main>
+  <footer>
+    <a href="tel:+12083095260">Call 208-309-5260</a>
+    <a href="sms:+12083095260">Text Jason</a>
+    <a href="mailto:jason@bellinghamyachts.com">jason@BellinghamYachts.com</a>
+    <a href="https://www.bellinghamyachts.com/current-inventory">See the boats at BellinghamYachts.com</a>
+  </footer>
+  <script>
+    const loadedAt = Date.now(), $ = id => document.getElementById(id), msg = $('msg'), send = $('send');
+    function fail(text, field) { msg.className = 'err'; msg.textContent = text; if (field) field.focus(); }
+    // If the form can't go through, the same details can go to Jason as a text.
+    function offerText(text, d) {
+      fail(text + ' ');
+      const a = document.createElement('a');
+      a.href = 'sms:+12083095260?&body=' + encodeURIComponent('Hi Jason, this is ' + d.name.trim() + '.' + (d.boat.trim() ? ' I\'m interested in: ' + d.boat.trim() : ''));
+      a.textContent = 'Text Jason instead';
+      msg.append(a);
+    }
+    $('form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(e.target));
+      if (!d.name.trim()) return fail('Please add your name.', $('f-name'));
+      if (d.phone.replace(/\D/g, '').length < 10) return fail('Please add your mobile number with area code.', $('f-phone'));
+      msg.className = ''; msg.textContent = 'Sending...'; send.disabled = true;
+      // The inquiry endpoint silently drops anything sent within 2.5 seconds of page load; autofill can be that quick.
+      await new Promise(r => setTimeout(r, Math.max(0, 3000 - (Date.now() - loadedAt))));
+      d.message = 'Sent from Jason\'s business card (tap or QR code).';
+      d.elapsed_ms = Date.now() - loadedAt;
+      try {
+        const r = await fetch('https://uaqkbkzxefmiqxolkhwn.supabase.co/functions/v1/inquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok) { $('ask').hidden = true; $('done').style.display = 'block'; $('done').focus(); }
+        else if (r.status === 400) fail(j.error || 'Please check your details.');
+        else offerText('That didn\'t go through.', d);
+      } catch (err) { offerText('That didn\'t go through.', d); }
+      send.disabled = false;
+    });
+  </script>
+</body>
+</html>
