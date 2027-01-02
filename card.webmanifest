@@ -1,7 +1,7 @@
 {
   "name": "Jason Frankle, Bellingham Yachts",
   "short_name": "Jason at BYS",
-  "start_url": "/card?b=show",
+  "start_url": "/card",
   "scope": "/",
   "display": "standalone",
   "background_color": "#192957",

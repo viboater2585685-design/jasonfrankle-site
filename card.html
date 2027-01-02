@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Jason Frankle, Bellingham Yachts</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#192957">
@@ -20,14 +20,14 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     [hidden] { display: none !important; }
     body { background: #fff; color: var(--ink); font: 400 16px/1.5 Montserrat, Arial, sans-serif; -webkit-text-size-adjust: 100%; }
-    header { background: var(--navy); color: #fff; border-bottom: 4px solid var(--gold); padding: 24px 20px 22px; }
-    header > div, main, footer { max-width: 440px; margin: 0 auto; }
-    .logo { display: block; width: 210px; height: auto; margin: 0 auto 20px; }
+    header { background: var(--navy); color: #fff; border-bottom: 4px solid var(--gold); padding: calc(16px + env(safe-area-inset-top)) 20px 16px; }
+    header > div, main { max-width: 440px; margin: 0 auto; }
+    .logo { display: block; width: 168px; height: auto; margin: 0 auto 14px; }
     .who { display: flex; align-items: center; justify-content: center; gap: 16px; }
     .who img { width: 84px; height: 84px; border-radius: 50%; border: 2px solid var(--gold); }
     h1 { font: 500 34px/1.05 "Cormorant Garamond", Georgia, serif; }
     .who p { font-size: 14px; line-height: 1.4; margin-top: 5px; }
-    main { padding: 20px; }
+    main { padding: 16px 20px; }
     .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; padding: 12px 16px; border: 2px solid var(--navy); border-radius: 6px; background: var(--navy); color: #fff; font: 600 17px/1.2 Montserrat, Arial, sans-serif; text-decoration: none; cursor: pointer; }
     .btn:active { background: #0f1b3d; }
     .btn + .btn { margin-top: 12px; }
@@ -48,9 +48,9 @@
     .model label span { color: var(--navy); font-weight: 600; }
     .model input { flex: none; width: 24px; height: 24px; accent-color: var(--navy); }
     .model img { flex: none; width: 92px; height: 64px; object-fit: cover; border-radius: 4px; background: #dde1ea; }
-    .btn.big { min-height: 84px; background: var(--gold); border-color: var(--gold); color: #14203f; font-size: 22px; }
+    .btn.big { min-height: 76px; background: var(--gold); border-color: var(--gold); color: #14203f; font-size: 22px; }
     .btn.big:active { background: #bd9d20; }
-    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
     .pair .btn { margin: 0; font-size: 15px; min-height: 50px; padding: 8px; }
     .links { flex: none; display: flex; flex-direction: column; }
     .links button, .model .links a { display: flex; align-items: center; justify-content: flex-end; min-height: 44px; min-width: 56px; padding: 0 0 0 4px; border: 0; background: none; color: var(--navy); font: 400 14px Montserrat, Arial, sans-serif; text-decoration: underline; cursor: pointer; }
@@ -60,15 +60,33 @@
     .social { display: flex; gap: 16px; margin-top: 12px; }
     .social a { width: 56px; height: 56px; border-radius: 13px; overflow: hidden; }
     .social svg { display: block; width: 100%; height: 100%; }
-    #bar { position: fixed; inset: auto 0 0; padding: 10px 20px calc(10px + env(safe-area-inset-bottom)); background: var(--navy); transform: translateY(110%); visibility: hidden; transition: transform .2s, visibility .2s; }
-    #bar.on { transform: none; visibility: visible; }
+    .hero { position: relative; max-width: 480px; margin: 0 auto; background: var(--navy); }
+    .hero video { max-width: none; margin: 0; border-radius: 0; aspect-ratio: 2/1; object-fit: cover; }
+    @media (max-height: 600px) { .hero video { aspect-ratio: 5/2; } }
+    .hero button { position: absolute; right: 4px; bottom: 4px; width: 48px; height: 48px; border: 0; background: none; cursor: pointer; }
+    .hero button::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: rgba(12,20,45,.6); }
+    .hero svg { position: relative; display: block; width: 16px; height: 16px; margin: auto; fill: #fff; }
+    .hero .go, .hero.paused .stop { display: none; }
+    .hero.paused .go { display: block; }
+    .tab > :first-child { margin-top: 0; }
+    .tab:focus { outline: none; }
+    /* Boats and Contact get a slim header so the content starts high. */
+    body.inner header { padding: calc(12px + env(safe-area-inset-top)) 20px 12px; }
+    body.inner .who { display: none; }
+    body.inner .logo { width: 132px; margin: 0 auto; }
+    body.inner .hero, body:not(.inner) #bar { display: none; }
+    #dock { position: fixed; inset: auto 0 0; z-index: 2; background: var(--navy); padding-bottom: env(safe-area-inset-bottom); }
+    #bar { padding: 10px 20px 2px; }
+    nav { display: flex; max-width: 440px; margin: 0 auto; }
+    nav a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 60px; color: #fff; font: 400 13px/1 Montserrat, Arial, sans-serif; text-decoration: none; }
+    nav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    nav a[aria-current] { color: #e6c84f; font-weight: 600; }
     #bar .btn { max-width: 440px; margin: 0 auto; min-height: 54px; font-size: 18px; }
     dialog { width: calc(100% - 32px); max-width: 400px; margin: auto; padding: 24px 20px 14px; border: 0; border-top: 5px solid var(--gold); border-radius: 8px; color: var(--ink); text-align: center; }
     dialog::backdrop { background: rgba(12,20,45,.7); }
     dialog h2 { margin: 0 0 6px; }
     dialog p { margin-bottom: 16px; }
     dialog .close { width: 100%; min-height: 48px; margin-top: 6px; border: 0; background: none; color: var(--muted); font: 400 15px Montserrat, Arial, sans-serif; cursor: pointer; }
-    @media (prefers-reduced-motion: reduce) { #bar { transition: none; } }
     .btn.line { background: #fff; color: var(--navy); }
     .btn[disabled] { opacity: .6; }
     a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
@@ -86,8 +104,8 @@
     .fine a { color: var(--muted); }
     .done { display: none; margin-top: 26px; padding: 18px; border-left: 4px solid var(--gold); background: #f3f5fa; }
     .done h2 { margin: 0 0 4px; }
-    footer { padding: 4px 20px 32px; font-size: 15px; line-height: 1.5; }
-    footer a { display: flex; align-items: center; min-height: 48px; color: var(--navy); font-weight: 600; text-decoration: none; border-top: 1px solid #dde1ea; }
+    .calls { margin-top: 26px; font-size: 15px; line-height: 1.5; }
+    .calls a { display: flex; align-items: center; min-height: 48px; color: var(--navy); font-weight: 600; text-decoration: none; border-top: 1px solid #dde1ea; }
   </style>
 </head>
 <body>
@@ -98,17 +116,23 @@
       <div><h1>Jason Frankle</h1><p>Yacht Sales Professional<br>Bellingham Yachts</p></div>
     </div>
   </div></header>
+  <!-- Silent loop. To change the video, replace home.mp4 and home.jpg (16:9, no sound track, under 2 MB). -->
+  <div class="hero" id="hero"><video id="homeVideo" src="/assets/card/video/home.mp4" poster="/assets/card/video/home.jpg" muted loop playsinline preload="metadata" aria-label="Sabre, Back Cove, Marex and Cutwater boats"></video><button type="button" id="heroBtn" aria-label="Pause video"><svg class="stop" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg></button></div>
   <main>
+  <section class="tab" id="tab-home" tabindex="-1" aria-label="Home">
     <a class="btn big" id="connect" href="sms:+12083095260" data-connect>Text Jason</a>
     <p class="hint">It's already written. Just hit send.</p>
     <div class="pair"><a class="btn line" id="mail2" href="mailto:jason@bellinghamyachts.com">Email</a><a class="btn line" href="/jason-frankle.vcf">Save contact</a></div>
-    <a class="btn line" id="allBoats" style="margin-top:12px" href="/card?b=show" hidden>See the boats</a>
+  </section>
+  <section class="tab" id="tab-boats" tabindex="-1" aria-label="Boats" hidden>
     <fieldset id="brandStep" hidden><legend>Pick a brand</legend><div class="brands" id="brandList"></div></fieldset>
     <section id="videoStep" hidden><h2 id="videoTitle"></h2><video id="video" controls playsinline preload="none"></video></section>
     <fieldset id="modelStep" hidden><legend id="modelTitle"></legend><div id="modelList"></div></fieldset>
-    <p class="sub" id="picks" hidden aria-live="polite"></p>
+  </section>
+  <section class="tab" id="tab-contact" tabindex="-1" aria-label="Contact" hidden>
     <div id="ask">
-      <h2>Or leave your number</h2>
+      <h2 style="margin-top:0">Leave your number</h2>
+      <p class="sub" id="picks" hidden></p>
       <form id="form" novalidate>
         <label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" maxlength="120">
         <label for="f-phone">Mobile number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
@@ -122,13 +146,21 @@
     <div class="done" id="done" role="status" tabindex="-1"><h2>Thank you</h2><p>Jason has your details and will be in touch.</p></div>
     <h2>Follow along</h2><div class="social" id="social"></div>
     <button class="btn line" id="install" type="button" style="margin-top:26px">Add to home screen</button>
+    <div class="calls">
+      <a href="tel:+12083095260">Call 208-309-5260</a>
+      <a id="email" href="mailto:jason@bellinghamyachts.com">jason@BellinghamYachts.com</a>
+      <a href="https://www.bellinghamyachts.com/current-inventory">BellinghamYachts.com</a>
+    </div>
+  </section>
   </main>
-  <footer>
-    <a href="tel:+12083095260">Call 208-309-5260</a>
-    <a id="email" href="mailto:jason@bellinghamyachts.com">jason@BellinghamYachts.com</a>
-    <a href="https://www.bellinghamyachts.com/current-inventory">See the boats at BellinghamYachts.com</a>
-  </footer>
-  <div id="bar"><a class="btn big" href="sms:+12083095260" data-connect>Text Jason</a></div>
+  <div id="dock">
+    <div id="bar"><a class="btn big" href="sms:+12083095260" data-connect>Text Jason</a></div>
+    <nav aria-label="Main">
+      <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5"/></svg>Home</a>
+      <a href="#boats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 14h19l-3 5.5H6zM6 14l1.5-5H14l3 5M10.5 9V5"/></svg>Boats</a>
+      <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c.8-4 4-6 8-6s7.2 2 8 6"/></svg>Contact</a>
+    </nav>
+  </div>
   <dialog id="saveSheet" aria-labelledby="saveTitle"><h2 id="saveTitle" style="margin-bottom:16px">One last tap</h2><a class="btn" id="saveBtn" href="/jason-frankle.vcf">Save Jason's contact</a><button class="close" type="button">Not now</button></dialog>
   <dialog id="homeSheet" aria-labelledby="homeTitle"><h2 id="homeTitle">Add to your home screen</h2><p id="homeHow"></p><button class="close" type="button">Got it</button></dialog>
   <script>
@@ -203,12 +235,12 @@
       const hello = 'Hi Jason, I tapped your card' + (likes ? ' and I\'m interested in the ' + likes : '') + '. Please send me more info.';
       document.querySelectorAll('[data-connect]').forEach(a => { a.href = 'sms:+12083095260?&body=' + encodeURIComponent(hello); });
       el('email').href = el('mail2').href = 'mailto:jason@bellinghamyachts.com?subject=' + encodeURIComponent(name ? 'Interested in ' + name : 'Boat inquiry') + '&body=' + encodeURIComponent(hello);
-      if (picker) el('f-boat').value = likes;
-      el('picks').hidden = !likes; el('picks').textContent = 'You picked: ' + likes;
+      if (likes) el('f-boat').value = likes;
+      el('picks').hidden = !likes || !picker; el('picks').textContent = 'You picked: ' + likes;
     }
-    if (picker) {
-      el('boatField').hidden = true;
-      if (card === 'show') {
+    {
+      el('boatField').hidden = picker;
+      if (!brand) {
         el('brandStep').hidden = false;
         Object.keys(BRANDS).forEach(k => {
           const label = make('label', {});
@@ -216,7 +248,7 @@
           label.lastChild.append(make('img', { src: '/assets/card/logo-' + k + '.png', alt: BRANDS[k].name }));
           el('brandList').append(label);
         });
-        el('brandList').addEventListener('change', e => { brand = e.target.value; showModels(); update(); el('modelStep').scrollIntoView({ behavior: 'smooth' }); });
+        el('brandList').addEventListener('change', e => { brand = e.target.value; showModels(); update(); el('videoStep').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
       }
       el('modelList').addEventListener('change', update);
       showModels();
@@ -235,9 +267,35 @@
     // Coming back from the text brings up the contact.
     document.addEventListener('visibilitychange', () => { if (!document.hidden && awaiting) { awaiting = false; if (!el('saveSheet').open) el('saveSheet').showModal(); } });
     document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('.close') || e.target.id === 'saveBtn') setTimeout(() => d.close(), 0); }));
-    new IntersectionObserver(([e]) => el('bar').classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(el('connect'));
-    document.body.style.paddingBottom = '80px';
-    el('allBoats').hidden = picker;
+
+    // Three screens in one page. The address after # remembers the screen, so the phone's Back button works.
+    const hero = el('homeVideo'), TABS = ['home', 'boats', 'contact'];
+    let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
+    function heroState() { el('hero').classList.toggle('paused', hero.paused); el('heroBtn').setAttribute('aria-label', hero.paused ? 'Play video' : 'Pause video'); }
+    ['play', 'pause'].forEach(t => hero.addEventListener(t, heroState));
+    // Phones in low power mode refuse to start it; the picture and a play button stay.
+    const roll = () => hero.play().catch(heroState);
+    el('heroBtn').addEventListener('click', () => { stopped = !hero.paused; if (stopped) hero.pause(); else roll(); });
+    const first = picker ? 'boats' : 'home', spot = {};
+    let tab = '';
+    function showTab() {
+      const next = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : first;
+      if (next === tab) return;
+      if (tab) spot[tab] = scrollY;
+      TABS.forEach(t => { el('tab-' + t).hidden = t !== next; });
+      document.querySelectorAll('nav a').forEach(a => { if (a.hash === '#' + next) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      document.body.classList.toggle('inner', next !== 'home');
+      if (next !== 'boats') el('video').pause();
+      if (next === 'home' && !stopped) roll(); else hero.pause();
+      if (tab) { el('tab-' + next).focus({ preventScroll: true }); scrollTo(0, spot[next] || 0); }
+      tab = next;
+      document.body.style.paddingBottom = el('dock').offsetHeight + 16 + 'px';
+    }
+    addEventListener('hashchange', showTab);
+    // Tapping the tab you are on goes back to its top.
+    document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', e => { if (a.hash === '#' + tab) { e.preventDefault(); scrollTo(0, 0); } }));
+    history.scrollRestoration = 'manual';
+    showTab(); heroState();
 
     // Home screen icon: Android can offer it directly, iPhone needs its own Share menu.
     let offer;
