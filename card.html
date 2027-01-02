@@ -27,11 +27,20 @@
     .btn:active { background: #0f1b3d; }
     .btn + .btn { margin-top: 12px; }
     .hint { font-size: 14px; color: var(--muted); text-align: center; margin-top: 8px; }
-    .boat { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid #dde1ea; color: var(--navy); text-decoration: none; }
-    .boat:first-child { border-top: 0; }
-    .boat img { flex: none; width: 124px; height: 84px; object-fit: cover; border-radius: 4px; background: #dde1ea; }
-    .boat strong { display: block; font-weight: 600; line-height: 1.3; }
-    .boat span { font-size: 14px; text-decoration: underline; }
+    fieldset { border: 0; min-width: 0; margin-top: 26px; }
+    legend { font: 700 20px/1.3 "Libre Baskerville", Georgia, serif; color: var(--navy); margin: 0 0 4px; }
+    .brands { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    .brands label { position: relative; margin: 0; border: 2px solid #c9cfdd; border-radius: 6px; overflow: hidden; color: var(--navy); font-size: 16px; cursor: pointer; }
+    .brands img { display: block; width: 100%; height: 92px; object-fit: cover; background: #dde1ea; }
+    .brands b { display: block; padding: 10px 12px; font-weight: 600; }
+    .brands input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .brands label:has(:checked) { border-color: var(--navy); background: var(--navy); color: #fff; }
+    .brands label:has(:focus-visible) { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .model { display: flex; align-items: center; gap: 12px; border-top: 1px solid #dde1ea; padding: 8px 0; }
+    .model label { flex: 1; display: flex; align-items: center; gap: 12px; margin: 0; min-height: 68px; font-size: 16px; line-height: 1.3; color: var(--navy); cursor: pointer; }
+    .model input { flex: none; width: 24px; height: 24px; accent-color: var(--navy); }
+    .model img { flex: none; width: 92px; height: 64px; object-fit: cover; border-radius: 4px; background: #dde1ea; }
+    .model a { display: flex; align-items: center; min-height: 48px; padding-left: 4px; font-size: 14px; color: var(--navy); }
     .btn.line { background: #fff; color: var(--navy); }
     .btn[disabled] { opacity: .6; }
     a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
@@ -63,16 +72,19 @@
   </div></header>
   <main>
     <a class="btn" href="/jason-frankle.vcf">Save Jason's contact</a>
-    <a class="btn line" id="text" href="sms:+12083095260">Text Jason your info</a>
+    <fieldset id="brandStep" hidden><legend>Which brand do you like?</legend><div class="brands" id="brandList"></div></fieldset>
+    <fieldset id="modelStep" hidden><legend id="modelTitle"></legend><p class="sub">Check as many as you like.</p><div id="modelList"></div></fieldset>
+    <h2 style="margin-bottom:10px">Send Jason your info</h2>
+    <p class="sub" id="picks" hidden aria-live="polite"></p>
+    <a class="btn line" id="text" href="sms:+12083095260">Text Jason</a>
     <p class="hint">Opens a text that's already written. Add your name and hit send.</p>
-    <section id="boats" hidden><h2 id="boatsTitle"></h2><div id="boatList"></div></section>
     <div id="ask">
       <h2>Or leave your number</h2>
       <p class="sub">So Jason can follow up with you about boats.</p>
       <form id="form" novalidate>
         <label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" maxlength="120">
         <label for="f-phone">Mobile number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
-        <label for="f-boat">Boat you're interested in <span>(optional)</span></label><input id="f-boat" name="boat" autocomplete="off" maxlength="200">
+        <div id="boatField"><label for="f-boat">Boat you're interested in <span>(optional)</span></label><input id="f-boat" name="boat" autocomplete="off" maxlength="200"></div>
         <div class="hp" aria-hidden="true"><label for="f-company">Company</label><input id="f-company" name="company" tabindex="-1" autocomplete="off"></div>
         <button class="btn line" id="send">Send to Jason</button>
         <p id="msg" role="alert"></p>
@@ -87,25 +99,90 @@
     <a href="https://www.bellinghamyachts.com/current-inventory">See the boats at BellinghamYachts.com</a>
   </footer>
   <script>
-    // Boat show cards open /card?b=sabre and so on. These addresses are printed too: keep the keys.
-    const BRANDS = { sabre: 'Sabre', backcove: 'Back Cove', marex: 'Marex', cutwater: 'Cutwater' };
-    const brand = BRANDS[(new URLSearchParams(location.search).get('b') || '').toLowerCase()];
-    if (brand) document.getElementById('f-boat').value = brand;
-    // Written for the visitor, so Jason gets their number or email address the moment they hit send.
-    const hello = 'Hi Jason, I tapped your card' + (brand ? ' and I\'m interested in the ' + brand : '') + '. My name is ';
-    document.getElementById('text').href = 'sms:+12083095260?&body=' + encodeURIComponent(hello);
-    document.getElementById('email').href = 'mailto:jason@bellinghamyachts.com?subject=' + encodeURIComponent(brand ? 'Interested in the ' + brand : 'Boat inquiry') + '&body=' + encodeURIComponent(hello);
-    // New boats of this brand, from the same listings the site uses, so printed cards never go out of date.
-    if (brand) fetch('https://uaqkbkzxefmiqxolkhwn.supabase.co/rest/v1/listings?select=title,url,image&condition=eq.New&brand=eq.' + encodeURIComponent(brand) + '&order=sort_order', { headers: { apikey: 'sb_publishable_aXUUSwUk429T6_Vok2aIiQ_yRU64Q_U' } }).then(r => r.ok ? r.json() : []).then(rows => {
-      const seen = new Set(); // several hulls of one model share a photo: show the model once
-      rows.filter(b => /^https:\/\//.test(b.url || '') && !seen.has(b.image) && seen.add(b.image)).forEach(b => {
-        const a = document.createElement('a'), t = document.createElement('div'), n = document.createElement('strong'), l = document.createElement('span');
-        a.className = 'boat'; a.href = b.url; n.textContent = b.title; l.textContent = 'Specs and photos';
-        if (b.image) { const i = new Image(124, 84); i.src = b.image; i.alt = ''; a.append(i); }
-        t.append(n, l); a.append(t); document.getElementById('boatList').append(a);
+    // Printed card addresses, keep these keys: /card (business card), /card?b=show (boat show, pick a brand), /card?b=sabre, backcove, marex, cutwater.
+    // Models: "Current Models in Production" on BellinghamYachts.com, read 2027-01-01. [name, page, photo]
+    const IMG = 'https://images.squarespace-cdn.com/content/v1/595174d520099e845cecac2b/';
+    const BRANDS = {
+      sabre: { name: "Sabre", models: [
+        ["38 Salon Express", "https://www.bellinghamyachts.com/sabre/p/38-salon-express", "1730482299365-TZWBXMC6AI72AEH28MKZ/38+Sabre.jpg"],
+        ["43 Salon Express", "https://www.bellinghamyachts.com/sabre/p/43-salon-express", "b0a4ad98-05a1-4162-ba31-984ff6002fa1/22031_0068+copy.jpg"],
+        ["45 Salon Express", "https://www.bellinghamyachts.com/sabre/p/45-salon-express", "1505172971243-BU3B6NYNM0S20IGKHX4W/DJI_0046.jpg"],
+        ["51 Salon Express", "https://www.bellinghamyachts.com/sabre/p/51-salon-express", "d63f42d0-76a1-4bc9-99e5-38428a9af324/25037_3832.jpg"],
+        ["58 Salon Express", "https://www.bellinghamyachts.com/sabre/p/58-salon-express", "4dde74da-49ad-4517-833a-b37a98173611/2021+Sabre+58+-49.jpg"] ] },
+      backcove: { name: "Back Cove", models: [
+        ["34O", "https://www.bellinghamyachts.com/back-cove-listings/p/back-cove-34o", "1626817624243-JYY40WDMWSZ1K6HVDJ8Z/091718BTPN-3676-1024x683.jpg"],
+        ["372", "https://www.bellinghamyachts.com/back-cove-listings/p/back-cove-37", "795ae712-51db-4205-8538-15b23294dbb7/BC372-running-0369a.jpg"],
+        ["39O", "https://www.bellinghamyachts.com/back-cove-listings/p/back-cove-39o", "860c555e-fa14-488c-a095-7062c46050f2/24034_0784+-+Copy.jpg"],
+        ["412", "https://www.bellinghamyachts.com/back-cove-listings/p/back-cove-412", "1504555636484-JKTYQ5TLLVH0ALZ5NGO0/081615btpn-6145a.jpg"] ] },
+      marex: { name: "Marex", models: [
+        ["440 Scandinavia", "https://www.bellinghamyachts.com/marex-boats/p/marex-440-scandinavia-currently-in-production", "e987fc38-5524-4bb1-bad2-38b9cc2d66c0/DJI_20250702190822_0116_D.jpg"],
+        ["390", "https://www.bellinghamyachts.com/marex-boats/p/marex-390-currently-in-production", "47b8b5d6-d875-4165-bf49-26438389a553/A28I7843.jpg"],
+        ["375", "https://www.bellinghamyachts.com/marex-boats/p/the-horizon-vase-lsy9w-akbt7-xwdgr-k979y", "3026cbc8-583a-42d4-907e-bc0ab6ebf69d/Marex+375+-+2021+-+House+of+Yachts-6.jpg"],
+        ["360 Cabriolet Cruiser", "https://www.bellinghamyachts.com/marex-boats/p/the-horizon-vase-lsy9w-akbt7-xwdgr-lgz6t", "7bc06656-19c0-433e-aac7-cb096102d341/5H9A3493.JPG"],
+        ["330 Scandinavia", "https://www.bellinghamyachts.com/marex-boats/p/the-horizon-vase-lsy9w-akbt7", "2bae49fa-44c2-432a-b9de-874dc29f3293/UE+2021-08-31+marex+kaunas+raw_001.jpg"],
+        ["310 Sun Cruiser", "https://www.bellinghamyachts.com/marex-boats/p/marex-310-sun-cruiser-currently-in-production", "6f76263f-a7d7-4d7e-917b-32e810ebdeeb/_DSC1764.jpg"] ] },
+      cutwater: { name: "Cutwater", models: [
+        ["C-248 Coupe", "https://www.bellinghamyachts.com/cutwater/p/cutwater-248c-coupe", "a1edbb2c-1a5f-4935-91db-5ea8067b67ca/Cutwater-C-248-C-Running-13.jpg"],
+        ["C-308 Coupe", "https://www.bellinghamyachts.com/cutwater/p/cutwater-c-308-coupe-currently-in-production", "24e98a29-63bc-446b-ba7e-33e3b566dfa5/Cutwater+308-3.jpg"],
+        ["C-308 Command Bridge", "https://www.bellinghamyachts.com/cutwater/p/cutwater-c-308-coupe-currently-in-production-nnebz", "bd7cf984-58bb-4d10-8311-e14c226d9c6a/Cutwater-C-288-CB-Running-3.jpg"],
+        ["C-32 Coupe", "https://www.bellinghamyachts.com/cutwater/p/cutwater-c-32-coupe", "1600797413628-RC159A5NOSM4G0RGGKVL/c+32+coupe.jpg"],
+        ["C-32 Command Bridge", "https://www.bellinghamyachts.com/cutwater/p/cutwater-c32-command-bridge", "1563229877428-8L7PSMI0SG85LSTN7OAY/Cutwater-C-32-CB-3-vsm-700--N.jpg"] ] }
+    };
+    const COVER = { sabre: 3, backcove: 3, marex: 4, cutwater: 3 };
+    const el = id => document.getElementById(id), make = (tag, props) => Object.assign(document.createElement(tag), props);
+    const card = (new URLSearchParams(location.search).get('b') || '').toLowerCase();
+    const picker = card === 'show' || Object.hasOwn(BRANDS, card);
+    let brand = Object.hasOwn(BRANDS, card) ? card : '', stock = [];
+    const photo = (m, size) => make('img', { src: IMG + m[2] + '?format=' + size, alt: '' });
+
+    // A boat we have listed opens its own listing; other models open the model page.
+    function pageFor(m) {
+      const key = t => { const w = t.replace(/^20\d\d /, ''); return (w.match(/\d+/) || [''])[0] + (/command/i.test(w) ? 'cb' : ''); };
+      const b = stock.find(b => b.brand === BRANDS[brand].name && key(b.title) === key(m[0]) && /^https:\/\//.test(b.url || ''));
+      return b ? b.url : m[1];
+    }
+    function showModels() {
+      const list = el('modelList'); list.textContent = '';
+      el('modelStep').hidden = !brand; if (!brand) return;
+      el('modelTitle').textContent = 'Which ' + BRANDS[brand].name + ' models?';
+      BRANDS[brand].models.forEach(m => {
+        const row = make('div', { className: 'model' }), label = make('label', {});
+        label.append(make('input', { type: 'checkbox', value: m[0] }), photo(m, '300w'), make('span', { textContent: m[0] }));
+        const a = make('a', { href: pageFor(m), target: '_blank', rel: 'noopener', textContent: 'Specs' });
+        a.setAttribute('aria-label', 'Specs for the ' + BRANDS[brand].name + ' ' + m[0]);
+        row.append(label, a); list.append(row);
       });
-      if (seen.size) { document.getElementById('boatsTitle').textContent = 'New ' + brand + ' boats'; document.getElementById('boats').hidden = false; }
-    }).catch(() => {});
+    }
+    // Keep the written text, the email and the form in step with what is picked.
+    function update() {
+      const models = [...document.querySelectorAll('#modelList :checked')].map(x => x.value), name = brand && BRANDS[brand].name;
+      const likes = name ? name + (models.length ? ' ' + models.join(', ') : '') : '';
+      const hello = 'Hi Jason, I tapped your card' + (likes ? ' and I\'m interested in the ' + likes : '') + '. My name is ';
+      el('text').href = 'sms:+12083095260?&body=' + encodeURIComponent(hello);
+      el('email').href = 'mailto:jason@bellinghamyachts.com?subject=' + encodeURIComponent(name ? 'Interested in ' + name : 'Boat inquiry') + '&body=' + encodeURIComponent(hello);
+      if (picker) el('f-boat').value = likes;
+      el('picks').hidden = !likes; el('picks').textContent = 'You picked: ' + likes;
+    }
+    if (picker) {
+      el('boatField').hidden = true;
+      if (card === 'show') {
+        el('brandStep').hidden = false;
+        Object.keys(BRANDS).forEach(k => {
+          const label = make('label', {});
+          label.append(make('input', { type: 'radio', name: 'brand', value: k }), photo(BRANDS[k].models[COVER[k]], '500w'), make('b', { textContent: BRANDS[k].name }));
+          el('brandList').append(label);
+        });
+        el('brandList').addEventListener('change', e => { brand = e.target.value; showModels(); update(); el('modelStep').scrollIntoView({ behavior: 'smooth' }); });
+      }
+      el('modelList').addEventListener('change', update);
+      showModels();
+      fetch('https://uaqkbkzxefmiqxolkhwn.supabase.co/rest/v1/listings?select=title,url,brand&condition=eq.New&order=sort_order', { headers: { apikey: 'sb_publishable_aXUUSwUk429T6_Vok2aIiQ_yRU64Q_U' } })
+        .then(r => r.ok ? r.json() : []).then(rows => {
+          stock = rows;
+          if (brand) document.querySelectorAll('#modelList a').forEach((a, i) => { a.href = pageFor(BRANDS[brand].models[i]); });
+        }).catch(() => {});
+    }
+    update();
     const loadedAt = Date.now(), $ = id => document.getElementById(id), msg = $('msg'), send = $('send');
     function fail(text, field) { msg.className = 'err'; msg.textContent = text; if (field) field.focus(); }
     // If the form can't go through, the same details can go to Jason as a text.
@@ -124,7 +201,7 @@
       msg.className = ''; msg.textContent = 'Sending...'; send.disabled = true;
       // The inquiry endpoint silently drops anything sent within 2.5 seconds of page load; autofill can be that quick.
       await new Promise(r => setTimeout(r, Math.max(0, 3000 - (Date.now() - loadedAt))));
-      d.message = 'Sent from Jason\'s ' + (brand ? brand + ' boat show' : 'business') + ' card (tap or QR code).';
+      d.message = 'Sent from Jason\'s ' + (picker ? 'boat show' : 'business') + ' card (tap or QR code).';
       d.elapsed_ms = Date.now() - loadedAt;
       try {
         const r = await fetch('https://uaqkbkzxefmiqxolkhwn.supabase.co/functions/v1/inquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
