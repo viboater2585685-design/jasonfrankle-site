@@ -1,3 +1,6 @@
 /jason-frankle.vcf
   Content-Type: text/vcard; charset=utf-8
   Content-Disposition: inline; filename="Jason-Frankle.vcf"
+
+/card.webmanifest
+  Content-Type: application/manifest+json

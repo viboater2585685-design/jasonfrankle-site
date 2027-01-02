@@ -6,6 +6,10 @@
   <title>Jason Frankle, Bellingham Yachts</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#192957">
+  <link rel="manifest" href="/card.webmanifest">
+  <link rel="icon" href="/assets/card/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/card/icon-180.png">
+  <meta name="apple-mobile-web-app-title" content="Jason at BYS">
   <!-- Opened by Jason's NFC business card and its QR code. The address /card is locked into printed cards: never rename or remove this page. -->
   <style>
     @font-face { font-family: "Libre Baskerville"; font-weight: 700; font-display: swap; src: url(/assets/card/libre-baskerville-latin-700-normal.woff2); }
@@ -14,6 +18,7 @@
     @font-face { font-family: "Cormorant Garamond"; font-weight: 500; font-display: swap; src: url(/assets/card/cormorant-garamond-latin-500-normal.woff2); }
     :root { --navy: #192957; --gold: #D0AF2B; --ink: #1d2540; --muted: #55607d; --line: #8089a3; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
     body { background: #fff; color: var(--ink); font: 400 16px/1.5 Montserrat, Arial, sans-serif; -webkit-text-size-adjust: 100%; }
     header { background: var(--navy); color: #fff; border-bottom: 4px solid var(--gold); padding: 24px 20px 22px; }
     header > div, main, footer { max-width: 440px; margin: 0 auto; }
@@ -40,9 +45,30 @@
     .brands label:has(:focus-visible) { outline: 3px solid var(--gold); outline-offset: 2px; }
     .model { display: flex; align-items: center; gap: 12px; border-top: 1px solid #dde1ea; padding: 8px 0; }
     .model label { flex: 1; display: flex; align-items: center; gap: 12px; margin: 0; min-height: 68px; font-size: 16px; line-height: 1.3; color: var(--navy); cursor: pointer; }
+    .model label span { color: var(--navy); font-weight: 600; }
     .model input { flex: none; width: 24px; height: 24px; accent-color: var(--navy); }
     .model img { flex: none; width: 92px; height: 64px; object-fit: cover; border-radius: 4px; background: #dde1ea; }
-    .model a { display: flex; align-items: center; min-height: 48px; padding-left: 4px; font-size: 14px; color: var(--navy); }
+    .btn.big { min-height: 84px; background: var(--gold); border-color: var(--gold); color: #14203f; font-size: 22px; }
+    .btn.big:active { background: #bd9d20; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+    .pair .btn { margin: 0; font-size: 15px; min-height: 50px; padding: 8px; }
+    .links { flex: none; display: flex; flex-direction: column; }
+    .links button, .model .links a { display: flex; align-items: center; justify-content: flex-end; min-height: 44px; min-width: 56px; padding: 0 0 0 4px; border: 0; background: none; color: var(--navy); font: 400 14px Montserrat, Arial, sans-serif; text-decoration: underline; cursor: pointer; }
+    .strip { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px 12px; padding: 0 20px; scroll-padding: 0 20px; }
+    .strip img { flex: none; width: 82%; aspect-ratio: 3/2; object-fit: cover; border-radius: 6px; background: #dde1ea; scroll-snap-align: start; }
+    video { display: block; width: 100%; max-width: 250px; aspect-ratio: 9/16; margin: 14px auto 0; border-radius: 8px; background: var(--navy); }
+    .social { display: flex; gap: 16px; margin-top: 12px; }
+    .social a { width: 56px; height: 56px; border-radius: 13px; overflow: hidden; }
+    .social svg { display: block; width: 100%; height: 100%; }
+    #bar { position: fixed; inset: auto 0 0; padding: 10px 20px calc(10px + env(safe-area-inset-bottom)); background: var(--navy); transform: translateY(110%); visibility: hidden; transition: transform .2s, visibility .2s; }
+    #bar.on { transform: none; visibility: visible; }
+    #bar .btn { max-width: 440px; margin: 0 auto; min-height: 54px; font-size: 18px; }
+    dialog { width: calc(100% - 32px); max-width: 400px; margin: auto; padding: 24px 20px 14px; border: 0; border-top: 5px solid var(--gold); border-radius: 8px; color: var(--ink); text-align: center; }
+    dialog::backdrop { background: rgba(12,20,45,.7); }
+    dialog h2 { margin: 0 0 6px; }
+    dialog p { margin-bottom: 16px; }
+    dialog .close { width: 100%; min-height: 48px; margin-top: 6px; border: 0; background: none; color: var(--muted); font: 400 15px Montserrat, Arial, sans-serif; cursor: pointer; }
+    @media (prefers-reduced-motion: reduce) { #bar { transition: none; } }
     .btn.line { background: #fff; color: var(--navy); }
     .btn[disabled] { opacity: .6; }
     a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
@@ -73,15 +99,16 @@
     </div>
   </div></header>
   <main>
-    <a class="btn" href="/jason-frankle.vcf">Save Jason's contact</a>
+    <button class="btn big" id="connect" type="button" data-connect>Connect with Jason</button>
+    <p class="hint" id="how" aria-live="polite">Opens a text to Jason, already written. If you allow location, it adds where you met. Just hit send.</p>
+    <div class="pair"><a class="btn line" id="mail2" href="mailto:jason@bellinghamyachts.com">Email instead</a><a class="btn line" href="/jason-frankle.vcf">Save contact</a></div>
+    <a class="btn line" id="allBoats" style="margin-top:12px" href="/card?b=show" hidden>See the boats</a>
     <fieldset id="brandStep" hidden><legend>Which brand do you like?</legend><div class="brands" id="brandList"></div></fieldset>
+    <section id="videoStep" hidden><h2 id="videoTitle"></h2><video id="video" controls playsinline preload="none"></video></section>
     <fieldset id="modelStep" hidden><legend id="modelTitle"></legend><p class="sub">Check as many as you like.</p><div id="modelList"></div></fieldset>
-    <h2 style="margin-bottom:10px">Send Jason your info</h2>
     <p class="sub" id="picks" hidden aria-live="polite"></p>
-    <a class="btn line" id="text" href="sms:+12083095260">Text Jason</a>
-    <p class="hint">Opens a text that's already written. Add your name and hit send.</p>
     <div id="ask">
-      <h2>Or leave your number</h2>
+      <h2>Rather leave your number?</h2>
       <p class="sub">So Jason can follow up with you about boats.</p>
       <form id="form" novalidate>
         <label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" maxlength="120">
@@ -94,41 +121,46 @@
       </form>
     </div>
     <div class="done" id="done" role="status" tabindex="-1"><h2>Thank you</h2><p>Jason has your details and will be in touch.</p></div>
+    <h2>Follow along</h2><div class="social" id="social"></div>
+    <button class="btn line" id="install" type="button" style="margin-top:26px">Add this to my home screen</button>
   </main>
   <footer>
     <a href="tel:+12083095260">Call 208-309-5260</a>
     <a id="email" href="mailto:jason@bellinghamyachts.com">jason@BellinghamYachts.com</a>
     <a href="https://www.bellinghamyachts.com/current-inventory">See the boats at BellinghamYachts.com</a>
   </footer>
+  <div id="bar"><button class="btn big" type="button" data-connect>Connect with Jason</button></div>
+  <dialog id="saveSheet" aria-labelledby="saveTitle"><h2 id="saveTitle">One last tap</h2><p>Save Jason's contact so you know who's texting.</p><a class="btn" id="saveBtn" href="/jason-frankle.vcf">Save Jason's contact</a><button class="close" type="button">Not now</button></dialog>
+  <dialog id="homeSheet" aria-labelledby="homeTitle"><h2 id="homeTitle">Add to your home screen</h2><p id="homeHow"></p><button class="close" type="button">Got it</button></dialog>
   <script>
     // Printed card addresses, keep these keys: /card (business card), /card?b=show (boat show, pick a brand), /card?b=sabre, backcove, marex, cutwater.
-    // Models: "Current Models in Production" on BellinghamYachts.com, read 2027-01-01. [name, page, photo]
+    // Models: "Current Models in Production" on BellinghamYachts.com, read 2027-01-01. [name, page, photo, gallery from the same page]
     const IMG = 'https://images.squarespace-cdn.com/content/v1/595174d520099e845cecac2b/';
     const BRANDS = {
       sabre: { name: "Sabre", models: [
-        ["38 Salon Express", "https://www.bellinghamyachts.com/sabre/p/38-salon-express", "1730482299365-TZWBXMC6AI72AEH28MKZ/38+Sabre.jpg"],
-        ["43 Salon Express", "https://www.bellinghamyachts.com/sabre/p/43-salon-express", "b0a4ad98-05a1-4162-ba31-984ff6002fa1/22031_0068+copy.jpg"],
-        ["45 Salon Express", "https://www.bellinghamyachts.com/sabre/p/45-salon-express", "1505172971243-BU3B6NYNM0S20IGKHX4W/DJI_0046.jpg"],
-        ["51 Salon Express", "https://www.bellinghamyachts.com/sabre/p/51-salon-express", "d63f42d0-76a1-4bc9-99e5-38428a9af324/25037_3832.jpg"],
-        ["58 Salon Express", "https://www.bellinghamyachts.com/sabre/p/58-salon-express", "4dde74da-49ad-4517-833a-b37a98173611/2021+Sabre+58+-49.jpg"] ] },
+        ["38 Salon Express", "https://www.bellinghamyachts.com/sabre/p/38-salon-express", "1730482299365-TZWBXMC6AI72AEH28MKZ/38+Sabre.jpg", ["1736375863137-W8ISG4I3VXA6OQMMH4Y7/081312btpn-9880.jpg", "1502150070339-GP9NQ5YG6P8BK9W42Q6D/680_081312BTPI-9929Sm.jpg", "1502150071430-9YIG69IVXWMMGZ7CVQOZ/681_081312BTPI-9930Sm.jpg", "1502150073339-O6J84Z4SXWU8HIC49JUC/683_081312BTPI-9939Sm.jpg", "1502150064638-S1DME3AU72N4C90L69N0/676_081312BTPI-9909Sm.jpg"]],
+        ["43 Salon Express", "https://www.bellinghamyachts.com/sabre/p/43-salon-express", "b0a4ad98-05a1-4162-ba31-984ff6002fa1/22031_0068+copy.jpg", ["1736377184454-N3OU72H8RIJTHBYS3IZZ/22031_2854.jpg", "1736377242945-JWS4S70Y7SIR4Z5BPJPI/22031_3123+copy.jpg", "1736377333464-JQQA4FWUF2EPURK1LK34/22031_3134_2+copy.jpg", "1736377229401-KWFTSV7HTIAECFUORC01/22031_3095_3.jpg", "1736377316535-A8CNO0PSNN8NU3YRQ6N8/22031_3138+copy.jpg"]],
+        ["45 Salon Express", "https://www.bellinghamyachts.com/sabre/p/45-salon-express", "1505172971243-BU3B6NYNM0S20IGKHX4W/DJI_0046.jpg", ["ceb40a8a-c3d1-4dae-9e1c-b52990fc98d0/thumbnail_image0.jpg", "1736379336727-13JE0QOGOCWC1T75K66M/Sabre+45_+seating+area.jpg", "1736379338825-R36NXTXMSVBD9WHQ4HXR/Sabre+45_helm+2.jpg", "1736379339168-FSX9SEPHTMCNJWVEJ43D/Sabre+45_helm.jpg", "1736379333952-SSS1CWBAEV5S2AKT90Q3/Sabre+45+SE+2021.jpg"]],
+        ["51 Salon Express", "https://www.bellinghamyachts.com/sabre/p/51-salon-express", "d63f42d0-76a1-4bc9-99e5-38428a9af324/25037_3832.jpg", ["1772671023439-LQ4Q6ZWD2R8IN9ZH5HP0/25037_3832.jpg", "1772670946797-NCH5I6J4KA717UXYTY3W/25036_1252_1.jpg", "1772670961069-L6NL4ZNWOCHYFCQ1SNDM/25036_1352_1.jpg", "1772670658354-CZVC1DT12SGTU1JX8HMU/25034_0217.jpg", "6c6d4460-6c72-4c25-9c69-b60fe90bfab8/25036_1073.jpg"]],
+        ["58 Salon Express", "https://www.bellinghamyachts.com/sabre/p/58-salon-express", "4dde74da-49ad-4517-833a-b37a98173611/2021+Sabre+58+-49.jpg", ["1736382147753-TY283AWUAUQQY2BKP1HZ/2021+Sabre+58+-1-2.jpg", "1736382292268-C7QLD818RT8UFV2Z8404/2021+Sabre+58+-36.jpg", "1736382288784-KNHOW7RPG0JY41EBQPIF/2021+Sabre+58+-35.jpg", "1736382231149-52YY348SH5PHSERQTBLG/2021+Sabre+58+-22.jpg", "1736382209237-TINRUUC06VVIUTBX3K5E/2021+Sabre+58+-17.jpg"]] ] },
       backcove: { name: "Back Cove", models: [
-        ["34O", "https://www.bellinghamyachts.com/back-cove-listings/p/back-cove-34o", "1626817624243-JYY40WDMWSZ1K6HVDJ8Z/091718BTPN-3676-1024x683.jpg"],
-        ["372", "https://www.bellinghamyachts.com/back-cove-listings/p/back-cove-37", "795ae712-51db-4205-8538-15b23294dbb7/BC372-running-0369a.jpg"],
-        ["39O", "https://www.bellinghamyachts.com/back-cove-listings/p/back-cove-39o", "860c555e-fa14-488c-a095-7062c46050f2/24034_0784+-+Copy.jpg"],
-        ["412", "https://www.bellinghamyachts.com/back-cove-listings/p/back-cove-412", "1504555636484-JKTYQ5TLLVH0ALZ5NGO0/081615btpn-6145a.jpg"] ] },
+        ["34O", "https://www.bellinghamyachts.com/back-cove-listings/p/back-cove-34o", "1626817624243-JYY40WDMWSZ1K6HVDJ8Z/091718BTPN-3676-1024x683.jpg", ["1626817292573-OKKGW3MLBPJPD8Q5ERDW/091718BTPN-3571.jpg", "1736444834777-3G5EIWCJXZXORYJ7LEOE/090518BTPN-8899.jpg", "1736444871280-0650YP0BQMRZ96CPM4P8/091018BTIP-4892.jpg", "1736444865800-PXC4R2W7699J9TNJ80NC/091018BTIP-4887.jpg", "1736444843712-7WSTNKBJJNG7OFX3BY29/091018BTIP-4879.jpg"]],
+        ["372", "https://www.bellinghamyachts.com/back-cove-listings/p/back-cove-37", "795ae712-51db-4205-8538-15b23294dbb7/BC372-running-0369a.jpg", ["1736448091193-YTAUP2TMJ6N88BCV0YCR/BC+372+running.jpg", "1736448092019-PENR0X3JX7I41B19BEFC/BC+372-Deck+seating.jpg", "1736448111522-0WTLEN4JXDQ6CA8EQ98C/BC372-salon-9804.jpg", "1736448101524-24VMH53OH4OF9A0K90S3/BC372-main.jpg", "1736448091158-MLUG995Y655HQ3A6MW0A/BC+372+Main+cabin.jpg"]],
+        ["39O", "https://www.bellinghamyachts.com/back-cove-listings/p/back-cove-39o", "860c555e-fa14-488c-a095-7062c46050f2/24034_0784+-+Copy.jpg", ["860c555e-fa14-488c-a095-7062c46050f2/24034_0784+-+Copy.jpg", "1736449373723-9ZZ8S6U5LRR6C0K4QX6X/BC+390_salon.jpg", "1736449371296-ULHFC9UVLRJYOQQ7Y73C/BC+390_housegalley.jpg", "1736449374779-ZQ6S5U22YL571VX2KN4I/BC+390_wheel+house.jpg", "1736449370003-HBP4U13WIP9MG0GDGHUQ/BC+390_+main+bunk.jpg"]],
+        ["412", "https://www.bellinghamyachts.com/back-cove-listings/p/back-cove-412", "1504555636484-JKTYQ5TLLVH0ALZ5NGO0/081615btpn-6145a.jpg", ["1504555664809-IES9WCO8P28XYBXC1W2A/022814btpf-0096.jpg", "1736470054927-99KY8SHT6KEO0RHZPY9W/BC+41+cockpit+view+from+helm.jpg", "1736469956602-GJZW89PS8J0E1MT9CB41/412+Salon+View_2e_15AUG24.jpg", "1736469952173-LBR82L3AFMBHGS9FFH94/412+Salon+View_1e_15AUG24+copy.jpg", "1736470055013-3FBHH9FUGDLR17SKIYE5/BC+41+cockpit.jpg"]] ] },
       marex: { name: "Marex", models: [
-        ["440 Scandinavia", "https://www.bellinghamyachts.com/marex-boats/p/marex-440-scandinavia-currently-in-production", "e987fc38-5524-4bb1-bad2-38b9cc2d66c0/DJI_20250702190822_0116_D.jpg"],
-        ["390", "https://www.bellinghamyachts.com/marex-boats/p/marex-390-currently-in-production", "47b8b5d6-d875-4165-bf49-26438389a553/A28I7843.jpg"],
-        ["375", "https://www.bellinghamyachts.com/marex-boats/p/the-horizon-vase-lsy9w-akbt7-xwdgr-k979y", "3026cbc8-583a-42d4-907e-bc0ab6ebf69d/Marex+375+-+2021+-+House+of+Yachts-6.jpg"],
-        ["360 Cabriolet Cruiser", "https://www.bellinghamyachts.com/marex-boats/p/the-horizon-vase-lsy9w-akbt7-xwdgr-lgz6t", "7bc06656-19c0-433e-aac7-cb096102d341/5H9A3493.JPG"],
-        ["330 Scandinavia", "https://www.bellinghamyachts.com/marex-boats/p/the-horizon-vase-lsy9w-akbt7", "2bae49fa-44c2-432a-b9de-874dc29f3293/UE+2021-08-31+marex+kaunas+raw_001.jpg"],
-        ["310 Sun Cruiser", "https://www.bellinghamyachts.com/marex-boats/p/marex-310-sun-cruiser-currently-in-production", "6f76263f-a7d7-4d7e-917b-32e810ebdeeb/_DSC1764.jpg"] ] },
+        ["440 Scandinavia", "https://www.bellinghamyachts.com/marex-boats/p/marex-440-scandinavia-currently-in-production", "e987fc38-5524-4bb1-bad2-38b9cc2d66c0/DJI_20250702190822_0116_D.jpg", ["e987fc38-5524-4bb1-bad2-38b9cc2d66c0/DJI_20250702190822_0116_D.jpg", "7f5d505d-8783-4585-bd42-f682b2d70d7a/_DSC7247.jpg", "1857a931-5c01-4ff3-ad62-dfcec913ba24/Galley+%283%29.jpg", "98f8e755-5d22-409d-b224-7e7255657c52/_DSC7370.jpg", "a215848c-6990-4ee8-bdbe-4a7e81b2886a/Master+cabin+%283%29.jpg"]],
+        ["390", "https://www.bellinghamyachts.com/marex-boats/p/marex-390-currently-in-production", "47b8b5d6-d875-4165-bf49-26438389a553/A28I7843.jpg", ["47b8b5d6-d875-4165-bf49-26438389a553/A28I7843.jpg", "2566d8f6-e9e2-4284-abe0-fae8bac5ebe7/A75I9539-Edit.jpg", "2bf9dabb-3d15-4518-8e89-57c47f228dd6/A75I9581-Edit.jpg", "f0db6c1b-9c09-4bb2-be8c-ad26b79ff904/A75I9654-Edit.jpg", "f898d5ed-04ad-4d27-9ab2-3460c3ac5b74/Master+Cabin+%281%29.jpg"]],
+        ["375", "https://www.bellinghamyachts.com/marex-boats/p/the-horizon-vase-lsy9w-akbt7-xwdgr-k979y", "3026cbc8-583a-42d4-907e-bc0ab6ebf69d/Marex+375+-+2021+-+House+of+Yachts-6.jpg", ["7f349b88-b640-44ed-a236-09abd98320b8/Marex+375+-+2021+-+House+of+Yachts-14.jpg", "b58e2a0c-3f7e-468f-b312-b7c520a1da60/LSD_BNZ_18DEC18__MG_5885.jpg", "8d61b2ff-842c-4e32-a863-d4c7155fdcd1/Marex375-412.jpg", "546ffd8b-100a-42a6-ad70-a3f06db2d7be/2022-09-15_Guy+Fleury_Boarnstream_Marex+375-70.jpg", "487c7137-fff3-4397-afe2-32853970e6f6/_DSC3363-Edit.jpg"]],
+        ["360 Cabriolet Cruiser", "https://www.bellinghamyachts.com/marex-boats/p/the-horizon-vase-lsy9w-akbt7-xwdgr-lgz6t", "7bc06656-19c0-433e-aac7-cb096102d341/5H9A3493.JPG", ["7bc06656-19c0-433e-aac7-cb096102d341/5H9A3493.JPG", "8c647c28-253f-4325-ab14-d2fc8b262281/Cockpit+%281%29.jpg", "e1162de5-2bf8-4590-983c-14413dc12877/Cockpit+%283%29.jpg", "a27d891e-bdfe-4b42-bc0b-28f17aeff530/Helm+%282%29.jpg", "5e473270-eee7-4374-83a4-a91802c8884a/Master+Cabin.jpg"]],
+        ["330 Scandinavia", "https://www.bellinghamyachts.com/marex-boats/p/the-horizon-vase-lsy9w-akbt7", "2bae49fa-44c2-432a-b9de-874dc29f3293/UE+2021-08-31+marex+kaunas+raw_001.jpg", ["5c50175b-8d3f-4ce7-9647-0417fb671d68/_MG_0568.JPG", "0cbfb560-d138-4518-9443-9736fea7dcac/Cockpit+330+SCA+%282%29.jpg", "c38553d8-49ac-4a34-8925-97d748aa700e/Salon+Master+Cabin+330+SCA+%281%29.jpg", "14af0412-819a-447a-a840-06d019ce0aab/Kitchen+330+SCA+%281%29.jpg", "47756f31-8423-4475-95e8-18c100813dae/Master+Cabin+330+SCA+%281%29.jpg"]],
+        ["310 Sun Cruiser", "https://www.bellinghamyachts.com/marex-boats/p/marex-310-sun-cruiser-currently-in-production", "6f76263f-a7d7-4d7e-917b-32e810ebdeeb/_DSC1764.jpg", ["6f76263f-a7d7-4d7e-917b-32e810ebdeeb/_DSC1764.jpg", "e7aa4e9f-9a8e-49ad-b6c3-a3123e424ee7/DSC_2233.jpg", "605226a1-e2bc-4c5e-a437-130b1559e757/5230+%282%29_3.jpg", "0adbf0e3-1f5b-4bbc-8916-4fc78e374de4/5859_1.jpg", "581100c4-a660-4afe-b43d-8abee378e2e0/Cabins+%283%29.jpg"]] ] },
       cutwater: { name: "Cutwater", models: [
-        ["C-248 Coupe", "https://www.bellinghamyachts.com/cutwater/p/cutwater-248c-coupe", "a1edbb2c-1a5f-4935-91db-5ea8067b67ca/Cutwater-C-248-C-Running-13.jpg"],
-        ["C-308 Coupe", "https://www.bellinghamyachts.com/cutwater/p/cutwater-c-308-coupe-currently-in-production", "24e98a29-63bc-446b-ba7e-33e3b566dfa5/Cutwater+308-3.jpg"],
-        ["C-308 Command Bridge", "https://www.bellinghamyachts.com/cutwater/p/cutwater-c-308-coupe-currently-in-production-nnebz", "bd7cf984-58bb-4d10-8311-e14c226d9c6a/Cutwater-C-288-CB-Running-3.jpg"],
-        ["C-32 Coupe", "https://www.bellinghamyachts.com/cutwater/p/cutwater-c-32-coupe", "1600797413628-RC159A5NOSM4G0RGGKVL/c+32+coupe.jpg"],
-        ["C-32 Command Bridge", "https://www.bellinghamyachts.com/cutwater/p/cutwater-c32-command-bridge", "1563229877428-8L7PSMI0SG85LSTN7OAY/Cutwater-C-32-CB-3-vsm-700--N.jpg"] ] }
+        ["C-248 Coupe", "https://www.bellinghamyachts.com/cutwater/p/cutwater-248c-coupe", "a1edbb2c-1a5f-4935-91db-5ea8067b67ca/Cutwater-C-248-C-Running-13.jpg", ["c0d1f374-c1bd-469c-ba7e-216073aa9d21/Cutwater-C-248-C-Running-5.jpg", "1736528449924-9XX0EFQO8YKXX7N0FGGY/Cutwater-C-248-C-Interior-6.jpg", "1736528484162-7UM2S5UDPH9HDOO9DJYV/Cutwater-C-248-C-Interior-16.jpg", "1736528508099-QVOXCRY2CH0KRXZSP9DS/Cutwater-C-248-C-Interior-19+%281%29.jpg", "1736528533164-T2AUGQE4T2GJXMMBY7S3/Cutwater-C-248-C-Interior-21.jpg"]],
+        ["C-308 Coupe", "https://www.bellinghamyachts.com/cutwater/p/cutwater-c-308-coupe-currently-in-production", "24e98a29-63bc-446b-ba7e-33e3b566dfa5/Cutwater+308-3.jpg", ["b3545289-d619-490c-96ac-322781c6f218/Cutwater+308.jpg", "ab874314-d01b-4491-a3db-3ece70b3ca96/Cutwater-C-288-C-exterior-1.jpg", "49a9fe40-3c1d-4f01-ab96-b3dd1ffbc5ca/Cutwater-C-288-C-interior-7.jpg", "20e5ddfe-e4f5-46e5-a9ae-c956ea5a13f4/Cutwater-C-288-C-interior-2.jpg", "4e8d41ad-166e-42bf-9621-1cebddcaf77f/Cutwater-C-288-CB-Detail-4.jpg"]],
+        ["C-308 Command Bridge", "https://www.bellinghamyachts.com/cutwater/p/cutwater-c-308-coupe-currently-in-production-nnebz", "bd7cf984-58bb-4d10-8311-e14c226d9c6a/Cutwater-C-288-CB-Running-3.jpg", ["bd7cf984-58bb-4d10-8311-e14c226d9c6a/Cutwater-C-288-CB-Running-3.jpg", "41557304-fd24-4c61-9819-69b0acd12245/Cutwater-C-288-CB-Detail-6+%281%29.jpg", "49a9fe40-3c1d-4f01-ab96-b3dd1ffbc5ca/Cutwater-C-288-C-interior-7.jpg", "20e5ddfe-e4f5-46e5-a9ae-c956ea5a13f4/Cutwater-C-288-C-interior-2.jpg", "4e8d41ad-166e-42bf-9621-1cebddcaf77f/Cutwater-C-288-CB-Detail-4.jpg"]],
+        ["C-32 Coupe", "https://www.bellinghamyachts.com/cutwater/p/cutwater-c-32-coupe", "1600797413628-RC159A5NOSM4G0RGGKVL/c+32+coupe.jpg", ["1600797401320-543EG8GC3VAZP8E4QCO6/c+32+coupe.jpg", "1736533560529-HW2F0O1K8SB4GDAHBSMV/cutwater-c-32-c-model-gallery-16_2000.jpg", "1600797849595-PKTPYEQ9ILZU1NULIZC3/8+32.jpg", "1600797850877-HIE5B1P98R2MFXRQTKSU/6+32.jpg", "1736533565665-1M243A71GEXBIAEQV0ZZ/cutwater-c-32-c-model-gallery-17_2000.jpg"]],
+        ["C-32 Command Bridge", "https://www.bellinghamyachts.com/cutwater/p/cutwater-c32-command-bridge", "1563229877428-8L7PSMI0SG85LSTN7OAY/Cutwater-C-32-CB-3-vsm-700--N.jpg", ["1563229903144-BVC79K4OWVZ3ANJE53MQ/Cutwater-C-32-CB-1-vsm-700--N.jpg", "1736532681637-Y2WNC5AO90USUW7N2ODP/cutwater-c-32-cb-model-gallery-19_2000.jpg", "1736532677239-TBN8EODV28POJXLT0TIN/cutwater-c-32-cb-model-gallery-5_2000.jpg", "1563229904201-97FY90LBCLD03PFYNQKD/Cutwater-C-32-CB-9-vsm-700--N.jpg", "1736532678397-AQDBUXQ52GBYOOCRATOF/cutwater-c-32-cb-model-gallery-6_2000.jpg"]] ] }
     };
     const COVER = { sabre: 3, backcove: 3, marex: 4, cutwater: 3 };
     const el = id => document.getElementById(id), make = (tag, props) => Object.assign(document.createElement(tag), props);
@@ -145,23 +177,34 @@
     }
     function showModels() {
       const list = el('modelList'); list.textContent = '';
-      el('modelStep').hidden = !brand; if (!brand) return;
+      el('modelStep').hidden = el('videoStep').hidden = !brand; if (!brand) return;
+      el('videoTitle').textContent = 'Take a look at ' + BRANDS[brand].name;
+      const v = el('video'); v.pause(); v.poster = '/assets/card/video/' + brand + '.jpg'; v.src = '/assets/card/video/' + brand + '.mp4'; v.setAttribute('aria-label', BRANDS[brand].name + ' video');
       el('modelTitle').textContent = 'Which ' + BRANDS[brand].name + ' models?';
       BRANDS[brand].models.forEach(m => {
         const row = make('div', { className: 'model' }), label = make('label', {});
         label.append(make('input', { type: 'checkbox', value: m[0] }), photo(m, '300w'), make('span', { textContent: m[0] }));
         const a = make('a', { href: pageFor(m), target: '_blank', rel: 'noopener', textContent: 'Specs' });
         a.setAttribute('aria-label', 'Specs for the ' + BRANDS[brand].name + ' ' + m[0]);
-        row.append(label, a); list.append(row);
+        a.setAttribute('data-spec', '');
+        const strip = make('div', { className: 'strip', hidden: true }), b = make('button', { type: 'button', textContent: 'Photos' }), links = make('div', { className: 'links' });
+        strip.tabIndex = 0; strip.setAttribute('role', 'group'); strip.setAttribute('aria-label', m[0] + ' photos');
+        b.setAttribute('aria-label', 'Photos of the ' + BRANDS[brand].name + ' ' + m[0]); b.setAttribute('aria-expanded', 'false');
+        b.addEventListener('click', () => {
+          if (!strip.firstChild) m[3].forEach((p, i) => strip.append(make('img', { src: IMG + p + '?format=750w', alt: m[0] + ', photo ' + (i + 1), loading: 'lazy' })));
+          strip.hidden = !strip.hidden; b.setAttribute('aria-expanded', String(!strip.hidden));
+        });
+        links.append(b, a); row.append(label, links); list.append(row, strip);
       });
     }
+    let place = '', smsLink = '';
     // Keep the written text, the email and the form in step with what is picked.
     function update() {
       const models = [...document.querySelectorAll('#modelList :checked')].map(x => x.value), name = brand && BRANDS[brand].name;
       const likes = name ? name + (models.length ? ' ' + models.join(', ') : '') : '';
-      const hello = 'Hi Jason, I tapped your card' + (likes ? ' and I\'m interested in the ' + likes : '') + '. My name is ';
-      el('text').href = 'sms:+12083095260?&body=' + encodeURIComponent(hello);
-      el('email').href = 'mailto:jason@bellinghamyachts.com?subject=' + encodeURIComponent(name ? 'Interested in ' + name : 'Boat inquiry') + '&body=' + encodeURIComponent(hello);
+      const hello = 'Hi Jason, I tapped your card' + (likes ? ' and I\'m interested in the ' + likes : '') + '. Please send me more info.' + place;
+      smsLink = 'sms:+12083095260?&body=' + encodeURIComponent(hello);
+      el('email').href = el('mail2').href = 'mailto:jason@bellinghamyachts.com?subject=' + encodeURIComponent(name ? 'Interested in ' + name : 'Boat inquiry') + '&body=' + encodeURIComponent(hello);
       if (picker) el('f-boat').value = likes;
       el('picks').hidden = !likes; el('picks').textContent = 'You picked: ' + likes;
     }
@@ -182,10 +225,62 @@
       fetch('https://uaqkbkzxefmiqxolkhwn.supabase.co/rest/v1/listings?select=title,url,brand&condition=eq.New&order=sort_order', { headers: { apikey: 'sb_publishable_aXUUSwUk429T6_Vok2aIiQ_yRU64Q_U' } })
         .then(r => r.ok ? r.json() : []).then(rows => {
           stock = rows;
-          if (brand) document.querySelectorAll('#modelList a').forEach((a, i) => { a.href = pageFor(BRANDS[brand].models[i]); });
+          if (brand) document.querySelectorAll('#modelList a[data-spec]').forEach((a, i) => { a.href = pageFor(BRANDS[brand].models[i]); });
         }).catch(() => {});
     }
     update();
+
+    // The one button: ask the phone where we are, open the written text, then offer Jason's contact.
+    // A phone never sends a text, shares its location or saves a contact without its owner's OK, so each of those is theirs to confirm.
+    const SHOWS = [['Bell Harbor Marina, Pier 66', 47.6105, -122.3487], ['Lumen Field Event Center', 47.5932, -122.3325]];
+    function locate() {
+      return new Promise(done => {
+        if (!navigator.geolocation) return done();
+        const t = setTimeout(done, 12000);
+        navigator.geolocation.getCurrentPosition(p => {
+          const { latitude: la, longitude: lo } = p.coords, at = SHOWS.find(s => Math.hypot((la - s[1]) * 111, (lo - s[2]) * 75) < 0.5);
+          place = ' We met here: ' + (at ? at[0] + ' ' : '') + 'https://maps.google.com/?q=' + la.toFixed(4) + ',' + lo.toFixed(4);
+          clearTimeout(t); done();
+        }, () => { clearTimeout(t); done(); }, { timeout: 8000, maximumAge: 300000 });
+      });
+    }
+    const connects = [...document.querySelectorAll('[data-connect]')], say = t => connects.forEach(b => { b.textContent = t; });
+    let asked = false, busy = false, awaiting = false;
+    connects.forEach(b => b.addEventListener('click', async () => {
+      if (busy) return;
+      if (!asked) { busy = true; say('One moment...'); await locate(); asked = true; busy = false; update(); }
+      // Some phones only open a text straight from a tap, so the button stays ready to open it again.
+      say('Open my text to Jason');
+      el('how').textContent = 'Hit send in your messages. If the text didn\'t open, tap the button again.';
+      location.href = smsLink;
+      awaiting = true;
+    }));
+    // Coming back from the text brings up the contact.
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && awaiting) { awaiting = false; if (!el('saveSheet').open) el('saveSheet').showModal(); } });
+    document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('.close') || e.target.id === 'saveBtn') setTimeout(() => d.close(), 0); }));
+    new IntersectionObserver(([e]) => el('bar').classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(el('connect'));
+    document.body.style.paddingBottom = '80px';
+    el('allBoats').hidden = picker;
+
+    // Home screen icon: Android can offer it directly, iPhone needs its own Share menu.
+    let offer;
+    addEventListener('beforeinstallprompt', e => { e.preventDefault(); offer = e; });
+    if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) el('install').hidden = true;
+    el('install').addEventListener('click', () => {
+      if (offer) { offer.prompt(); offer = null; return; }
+      el('homeHow').textContent = /iPhone|iPad|Macintosh/.test(navigator.userAgent) ? 'Tap the Share button in your browser, then "Add to Home Screen".' : 'Open your browser\'s menu, then tap "Add to Home screen".';
+      el('homeSheet').showModal();
+    });
+
+    const SOCIAL = { instagram: 'https://www.instagram.com/jason.bellinghamyachts/', facebook: 'https://www.facebook.com/profile.php?id=61586138996637', youtube: 'https://www.youtube.com/@jason.bellinghamyachts', tiktok: 'https://www.tiktok.com/@jason.bellinghamyachts' };
+const ICONS = {
+      instagram: ['Instagram', '<defs><radialGradient id="igA" cx=".27" cy="1.08" r="1"><stop offset="0" stop-color="#fd5"/><stop offset=".1" stop-color="#fd5"/><stop offset=".5" stop-color="#ff543e"/><stop offset="1" stop-color="#c837ab"/></radialGradient><radialGradient id="igB" cx="-.17" cy=".07" r=".8"><stop offset="0" stop-color="#3771c8"/><stop offset=".13" stop-color="#3771c8"/><stop offset="1" stop-color="#60f" stop-opacity="0"/></radialGradient></defs><rect width="48" height="48" fill="url(#igA)"/><rect width="48" height="48" fill="url(#igB)"/><path transform="translate(11 11) scale(1.0833)" fill="#fff" d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/>'],
+      facebook: ['Facebook', '<rect width="48" height="48" fill="#0866FF"/><path transform="translate(3.5 8) scale(1.6667)" fill="#fff" d="M16.67 15.56l.53-3.49h-3.33V9.82c0-.96.47-1.89 1.96-1.89h1.51V4.96s-1.37-.24-2.68-.24c-2.74 0-4.53 1.67-4.53 4.69v2.66H7.08v3.49h3.05V24h3.75v-8.44z"/>'],
+      youtube: ['YouTube', '<rect width="48" height="48" fill="#fff"/><path transform="translate(7 7) scale(1.4167)" fill="#f00" d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12z"/>'],
+      tiktok: ['TikTok', '<rect width="48" height="48" fill="#000"/><path transform="translate(10.2 10.2) scale(1.1)" fill="#25F4EE" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/><path transform="translate(12 12) scale(1.1)" fill="#FE2C55" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/><path transform="translate(11.1 11.1) scale(1.1)" fill="#fff" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>'],
+    };
+    el('social').innerHTML = Object.keys(SOCIAL).map(k => '<a href="' + SOCIAL[k] + '" target="_blank" rel="noopener" aria-label="' + ICONS[k][0] + '"><svg viewBox="0 0 48 48" aria-hidden="true">' + ICONS[k][1] + '</svg></a>').join('');
+
     const loadedAt = Date.now(), $ = id => document.getElementById(id), msg = $('msg'), send = $('send');
     function fail(text, field) { msg.className = 'err'; msg.textContent = text; if (field) field.focus(); }
     // If the form can't go through, the same details can go to Jason as a text.
