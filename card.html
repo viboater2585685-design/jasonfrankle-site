@@ -99,17 +99,16 @@
     </div>
   </div></header>
   <main>
-    <button class="btn big" id="connect" type="button" data-connect>Connect with Jason</button>
-    <p class="hint" id="how" aria-live="polite">Opens a text to Jason, already written. If you allow location, it adds where you met. Just hit send.</p>
-    <div class="pair"><a class="btn line" id="mail2" href="mailto:jason@bellinghamyachts.com">Email instead</a><a class="btn line" href="/jason-frankle.vcf">Save contact</a></div>
+    <a class="btn big" id="connect" href="sms:+12083095260" data-connect>Text Jason</a>
+    <p class="hint">It's already written. Just hit send.</p>
+    <div class="pair"><a class="btn line" id="mail2" href="mailto:jason@bellinghamyachts.com">Email</a><a class="btn line" href="/jason-frankle.vcf">Save contact</a></div>
     <a class="btn line" id="allBoats" style="margin-top:12px" href="/card?b=show" hidden>See the boats</a>
-    <fieldset id="brandStep" hidden><legend>Which brand do you like?</legend><div class="brands" id="brandList"></div></fieldset>
+    <fieldset id="brandStep" hidden><legend>Pick a brand</legend><div class="brands" id="brandList"></div></fieldset>
     <section id="videoStep" hidden><h2 id="videoTitle"></h2><video id="video" controls playsinline preload="none"></video></section>
-    <fieldset id="modelStep" hidden><legend id="modelTitle"></legend><p class="sub">Check as many as you like.</p><div id="modelList"></div></fieldset>
+    <fieldset id="modelStep" hidden><legend id="modelTitle"></legend><div id="modelList"></div></fieldset>
     <p class="sub" id="picks" hidden aria-live="polite"></p>
     <div id="ask">
-      <h2>Rather leave your number?</h2>
-      <p class="sub">So Jason can follow up with you about boats.</p>
+      <h2>Or leave your number</h2>
       <form id="form" novalidate>
         <label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" maxlength="120">
         <label for="f-phone">Mobile number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
@@ -122,15 +121,15 @@
     </div>
     <div class="done" id="done" role="status" tabindex="-1"><h2>Thank you</h2><p>Jason has your details and will be in touch.</p></div>
     <h2>Follow along</h2><div class="social" id="social"></div>
-    <button class="btn line" id="install" type="button" style="margin-top:26px">Add this to my home screen</button>
+    <button class="btn line" id="install" type="button" style="margin-top:26px">Add to home screen</button>
   </main>
   <footer>
     <a href="tel:+12083095260">Call 208-309-5260</a>
     <a id="email" href="mailto:jason@bellinghamyachts.com">jason@BellinghamYachts.com</a>
     <a href="https://www.bellinghamyachts.com/current-inventory">See the boats at BellinghamYachts.com</a>
   </footer>
-  <div id="bar"><button class="btn big" type="button" data-connect>Connect with Jason</button></div>
-  <dialog id="saveSheet" aria-labelledby="saveTitle"><h2 id="saveTitle">One last tap</h2><p>Save Jason's contact so you know who's texting.</p><a class="btn" id="saveBtn" href="/jason-frankle.vcf">Save Jason's contact</a><button class="close" type="button">Not now</button></dialog>
+  <div id="bar"><a class="btn big" href="sms:+12083095260" data-connect>Text Jason</a></div>
+  <dialog id="saveSheet" aria-labelledby="saveTitle"><h2 id="saveTitle" style="margin-bottom:16px">One last tap</h2><a class="btn" id="saveBtn" href="/jason-frankle.vcf">Save Jason's contact</a><button class="close" type="button">Not now</button></dialog>
   <dialog id="homeSheet" aria-labelledby="homeTitle"><h2 id="homeTitle">Add to your home screen</h2><p id="homeHow"></p><button class="close" type="button">Got it</button></dialog>
   <script>
     // Printed card addresses, keep these keys: /card (business card), /card?b=show (boat show, pick a brand), /card?b=sabre, backcove, marex, cutwater.
@@ -178,9 +177,9 @@
     function showModels() {
       const list = el('modelList'); list.textContent = '';
       el('modelStep').hidden = el('videoStep').hidden = !brand; if (!brand) return;
-      el('videoTitle').textContent = 'Take a look at ' + BRANDS[brand].name;
+      el('videoTitle').textContent = BRANDS[brand].name;
       const v = el('video'); v.pause(); v.poster = '/assets/card/video/' + brand + '.jpg'; v.src = '/assets/card/video/' + brand + '.mp4'; v.setAttribute('aria-label', BRANDS[brand].name + ' video');
-      el('modelTitle').textContent = 'Which ' + BRANDS[brand].name + ' models?';
+      el('modelTitle').textContent = 'Pick your ' + BRANDS[brand].name + ' models';
       BRANDS[brand].models.forEach(m => {
         const row = make('div', { className: 'model' }), label = make('label', {});
         label.append(make('input', { type: 'checkbox', value: m[0] }), photo(m, '300w'), make('span', { textContent: m[0] }));
@@ -197,13 +196,12 @@
         links.append(b, a); row.append(label, links); list.append(row, strip);
       });
     }
-    let place = '', smsLink = '';
     // Keep the written text, the email and the form in step with what is picked.
     function update() {
       const models = [...document.querySelectorAll('#modelList :checked')].map(x => x.value), name = brand && BRANDS[brand].name;
       const likes = name ? name + (models.length ? ' ' + models.join(', ') : '') : '';
-      const hello = 'Hi Jason, I tapped your card' + (likes ? ' and I\'m interested in the ' + likes : '') + '. Please send me more info.' + place;
-      smsLink = 'sms:+12083095260?&body=' + encodeURIComponent(hello);
+      const hello = 'Hi Jason, I tapped your card' + (likes ? ' and I\'m interested in the ' + likes : '') + '. Please send me more info.';
+      document.querySelectorAll('[data-connect]').forEach(a => { a.href = 'sms:+12083095260?&body=' + encodeURIComponent(hello); });
       el('email').href = el('mail2').href = 'mailto:jason@bellinghamyachts.com?subject=' + encodeURIComponent(name ? 'Interested in ' + name : 'Boat inquiry') + '&body=' + encodeURIComponent(hello);
       if (picker) el('f-boat').value = likes;
       el('picks').hidden = !likes; el('picks').textContent = 'You picked: ' + likes;
@@ -230,31 +228,10 @@
     }
     update();
 
-    // The one button: ask the phone where we are, open the written text, then offer Jason's contact.
-    // A phone never sends a text, shares its location or saves a contact without its owner's OK, so each of those is theirs to confirm.
-    const SHOWS = [['Bell Harbor Marina, Pier 66', 47.6105, -122.3487], ['Lumen Field Event Center', 47.5932, -122.3325]];
-    function locate() {
-      return new Promise(done => {
-        if (!navigator.geolocation) return done();
-        const t = setTimeout(done, 12000);
-        navigator.geolocation.getCurrentPosition(p => {
-          const { latitude: la, longitude: lo } = p.coords, at = SHOWS.find(s => Math.hypot((la - s[1]) * 111, (lo - s[2]) * 75) < 0.5);
-          place = ' We met here: ' + (at ? at[0] + ' ' : '') + 'https://maps.google.com/?q=' + la.toFixed(4) + ',' + lo.toFixed(4);
-          clearTimeout(t); done();
-        }, () => { clearTimeout(t); done(); }, { timeout: 8000, maximumAge: 300000 });
-      });
-    }
-    const connects = [...document.querySelectorAll('[data-connect]')], say = t => connects.forEach(b => { b.textContent = t; });
-    let asked = false, busy = false, awaiting = false;
-    connects.forEach(b => b.addEventListener('click', async () => {
-      if (busy) return;
-      if (!asked) { busy = true; say('One moment...'); await locate(); asked = true; busy = false; update(); }
-      // Some phones only open a text straight from a tap, so the button stays ready to open it again.
-      say('Open my text to Jason');
-      el('how').textContent = 'Hit send in your messages. If the text didn\'t open, tap the button again.';
-      location.href = smsLink;
-      awaiting = true;
-    }));
+    // The one button: open the written text, then offer Jason's contact.
+    // A phone never sends a text or saves a contact without its owner's OK, so those two taps stay theirs.
+    let awaiting = false;
+    document.querySelectorAll('[data-connect]').forEach(a => a.addEventListener('click', () => { awaiting = true; }));
     // Coming back from the text brings up the contact.
     document.addEventListener('visibilitychange', () => { if (!document.hidden && awaiting) { awaiting = false; if (!el('saveSheet').open) el('saveSheet').showModal(); } });
     document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('.close') || e.target.id === 'saveBtn') setTimeout(() => d.close(), 0); }));
