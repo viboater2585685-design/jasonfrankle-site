@@ -25,6 +25,13 @@
     main { padding: 20px; }
     .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; padding: 12px 16px; border: 2px solid var(--navy); border-radius: 6px; background: var(--navy); color: #fff; font: 600 17px/1.2 Montserrat, Arial, sans-serif; text-decoration: none; cursor: pointer; }
     .btn:active { background: #0f1b3d; }
+    .btn + .btn { margin-top: 12px; }
+    .hint { font-size: 14px; color: var(--muted); text-align: center; margin-top: 8px; }
+    .boat { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid #dde1ea; color: var(--navy); text-decoration: none; }
+    .boat:first-child { border-top: 0; }
+    .boat img { flex: none; width: 124px; height: 84px; object-fit: cover; border-radius: 4px; background: #dde1ea; }
+    .boat strong { display: block; font-weight: 600; line-height: 1.3; }
+    .boat span { font-size: 14px; text-decoration: underline; }
     .btn.line { background: #fff; color: var(--navy); }
     .btn[disabled] { opacity: .6; }
     a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
@@ -56,8 +63,11 @@
   </div></header>
   <main>
     <a class="btn" href="/jason-frankle.vcf">Save Jason's contact</a>
+    <a class="btn line" id="text" href="sms:+12083095260">Text Jason your info</a>
+    <p class="hint">Opens a text that's already written. Add your name and hit send.</p>
+    <section id="boats" hidden><h2 id="boatsTitle"></h2><div id="boatList"></div></section>
     <div id="ask">
-      <h2>Send Jason yours</h2>
+      <h2>Or leave your number</h2>
       <p class="sub">So Jason can follow up with you about boats.</p>
       <form id="form" novalidate>
         <label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" maxlength="120">
@@ -73,11 +83,29 @@
   </main>
   <footer>
     <a href="tel:+12083095260">Call 208-309-5260</a>
-    <a href="sms:+12083095260">Text Jason</a>
-    <a href="mailto:jason@bellinghamyachts.com">jason@BellinghamYachts.com</a>
+    <a id="email" href="mailto:jason@bellinghamyachts.com">jason@BellinghamYachts.com</a>
     <a href="https://www.bellinghamyachts.com/current-inventory">See the boats at BellinghamYachts.com</a>
   </footer>
   <script>
+    // Boat show cards open /card?b=sabre and so on. These addresses are printed too: keep the keys.
+    const BRANDS = { sabre: 'Sabre', backcove: 'Back Cove', marex: 'Marex', cutwater: 'Cutwater' };
+    const brand = BRANDS[(new URLSearchParams(location.search).get('b') || '').toLowerCase()];
+    if (brand) document.getElementById('f-boat').value = brand;
+    // Written for the visitor, so Jason gets their number or email address the moment they hit send.
+    const hello = 'Hi Jason, I tapped your card' + (brand ? ' and I\'m interested in the ' + brand : '') + '. My name is ';
+    document.getElementById('text').href = 'sms:+12083095260?&body=' + encodeURIComponent(hello);
+    document.getElementById('email').href = 'mailto:jason@bellinghamyachts.com?subject=' + encodeURIComponent(brand ? 'Interested in the ' + brand : 'Boat inquiry') + '&body=' + encodeURIComponent(hello);
+    // New boats of this brand, from the same listings the site uses, so printed cards never go out of date.
+    if (brand) fetch('https://uaqkbkzxefmiqxolkhwn.supabase.co/rest/v1/listings?select=title,url,image&condition=eq.New&brand=eq.' + encodeURIComponent(brand) + '&order=sort_order', { headers: { apikey: 'sb_publishable_aXUUSwUk429T6_Vok2aIiQ_yRU64Q_U' } }).then(r => r.ok ? r.json() : []).then(rows => {
+      const seen = new Set(); // several hulls of one model share a photo: show the model once
+      rows.filter(b => /^https:\/\//.test(b.url || '') && !seen.has(b.image) && seen.add(b.image)).forEach(b => {
+        const a = document.createElement('a'), t = document.createElement('div'), n = document.createElement('strong'), l = document.createElement('span');
+        a.className = 'boat'; a.href = b.url; n.textContent = b.title; l.textContent = 'Specs and photos';
+        if (b.image) { const i = new Image(124, 84); i.src = b.image; i.alt = ''; a.append(i); }
+        t.append(n, l); a.append(t); document.getElementById('boatList').append(a);
+      });
+      if (seen.size) { document.getElementById('boatsTitle').textContent = 'New ' + brand + ' boats'; document.getElementById('boats').hidden = false; }
+    }).catch(() => {});
     const loadedAt = Date.now(), $ = id => document.getElementById(id), msg = $('msg'), send = $('send');
     function fail(text, field) { msg.className = 'err'; msg.textContent = text; if (field) field.focus(); }
     // If the form can't go through, the same details can go to Jason as a text.
@@ -96,7 +124,7 @@
       msg.className = ''; msg.textContent = 'Sending...'; send.disabled = true;
       // The inquiry endpoint silently drops anything sent within 2.5 seconds of page load; autofill can be that quick.
       await new Promise(r => setTimeout(r, Math.max(0, 3000 - (Date.now() - loadedAt))));
-      d.message = 'Sent from Jason\'s business card (tap or QR code).';
+      d.message = 'Sent from Jason\'s ' + (brand ? brand + ' boat show' : 'business') + ' card (tap or QR code).';
       d.elapsed_ms = Date.now() - loadedAt;
       try {
         const r = await fetch('https://uaqkbkzxefmiqxolkhwn.supabase.co/functions/v1/inquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
